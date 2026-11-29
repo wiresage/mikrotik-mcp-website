@@ -346,8 +346,6 @@ table.table td code, table.table td .mono {
    Editor token colours reuse the .code palette: .n menu path · .p command · .k parameter · .v variable · .s string · .c comment */
 .ln-link{color:var(--amber);border-bottom:1px solid rgba(255,138,61,.35);transition:border-color .15s,color .15s}
 .ln-link:hover{color:var(--ink);border-color:var(--amber)}
-.nav-links .new{display:inline-block;margin-left:6px;padding:1px 5px;font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#18100a;background:var(--amber);border-radius:3px;vertical-align:1px}
-.nav-links a:hover .new{color:#18100a}
 
 .si{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--ink-mute)}
 .si.e{background:var(--rose)}

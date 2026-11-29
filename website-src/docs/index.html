@@ -704,7 +704,7 @@
 
     <!-- CONTEXT -->
     <h2 id="context">Context length optimization</h2>
-    <p>MikroTik MCP ships <strong>239 tools</strong>. The <code>tools/list</code> answer a client receives is about
+    <p>MikroTik MCP ships <strong>253 tools</strong>. The <code>tools/list</code> answer a client receives is about
       <strong>230 KB</strong> of JSON, which is roughly <strong>57,000 tokens</strong> (an estimate at four characters per
       token; tokenizers differ). That is more than the entire context window of many local LLMs (LM Studio, Ollama,
       and similar).</p>
@@ -715,8 +715,8 @@
 
     <h3 id="context-readonly">Local LLMs with small context windows</h3>
     <p>Start the server with <code>--read-only</code> (or <code>MIKROTIK_READ_ONLY=true</code>). It exposes only the
-      <strong>107 tools</strong> that change nothing on the router, and their <code>tools/list</code> answer is about 91 KB,
-      roughly <strong>23,000 tokens</strong>, against about 57,000 for all 239 tools. See the <a href="#cli">CLI options</a>.</p>
+      <strong>114 tools</strong> that change nothing on the router, and their <code>tools/list</code> answer is about 91 KB,
+      roughly <strong>23,000 tokens</strong>, against about 57,000 for all 253 tools. See the <a href="#cli">CLI options</a>.</p>
 
     <div class="callout tip">
       <span class="icon">NOTE</span>

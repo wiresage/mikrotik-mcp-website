@@ -617,6 +617,20 @@ docs/reference/     <span class="c"># Reference pages, one folder per feature ar
       <code>pr-demos</code> branch. Re-run it for a pull request from the Actions tab (<strong>PR demo</strong>,
       <em>Run workflow</em>, with the number).</p>
 
+    <h3 id="guidelines-discord">Discord notifications</h3>
+    <p>The <strong>Discord PR notifications</strong> workflow announces every pull request in the maintainers' Discord channel, including the ones that are never
+      merged. When a pull request is opened it posts an embed and starts a thread from it. The embed shows the author, the branch (<code>owner:branch</code> → base)
+      and the size of the change. The thread gets the commits of the pull request (each commit once, also after a force push), each as <strong>subject</strong> with its
+      short hash as a link and the author's name, plus the committer's name when somebody else committed it, and a line when the pull request is reopened, merged
+      or closed (with who merged or closed it). The workflow runs from <code>master</code> with <code>pull_request_target</code>, so pull requests from forks are
+      announced too; it never checks out or runs anything from the pull request, and every message turns mentions off.</p>
+    <p>It needs the secret <code>DISCORD_BOT_TOKEN</code> and the variables <code>DISCORD_GUILD_ID</code> and <code>DISCORD_CHANNEL_ID</code>. The bot needs these
+      permissions in the channel, as an overwrite for its role when <code>@everyone</code> is denied: View Channel, Send Messages, Embed Links, Create Public
+      Threads, Send Messages in Threads and Read Message History. When a run fails, its log shows what Discord answered (<code>Missing Permissions</code> means one
+      of the permissions above is missing), and <strong>Re-run failed jobs</strong> repeats the run without a new event. Do not rename a thread: the workflow finds the
+      thread of a pull request by <code>PR #&lt;number&gt; </code> at the start of its name. Discord archives a thread that was quiet for 7 days and the next event
+      opens it again; a thread older than the 100 most recently archived ones is not found, and that pull request gets a new thread.</p>
+
     <!-- COMMIT FORMAT -->
     <h2 id="commits">Commit format and versioning</h2>
     <p>This project uses <a href="https://gitversion.net/" target="_blank" rel="noopener">GitVersion</a> for automatic semantic
@@ -832,6 +846,7 @@ fix/issue-#-branch-two</pre>
       <li><a href="#guidelines">Dev guidelines</a></li>
       <li><a href="#guidelines-api-coverage">— API coverage</a></li>
       <li><a href="#guidelines-pr-demo">— PR demo GIF</a></li>
+      <li><a href="#guidelines-discord">— Discord notifications</a></li>
       <li><a href="#commits">Commit format</a></li>
       <li><a href="#commits-version">— Versioning</a></li>
       <li><a href="#branching">Branching strategy</a></li>

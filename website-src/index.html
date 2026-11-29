@@ -320,7 +320,10 @@
     font-family: var(--mono); font-size: 10.5px;
     color: var(--ink-mute); letter-spacing: 0.06em;
   }
-  .cap-all { grid-column: span 2; justify-content: center; background: var(--bg-2); }
+  .cap-all { justify-content: center; background: var(--bg-2); }
+  .cap-all:nth-child(4n+1) { grid-column: span 4; }
+  .cap-all:nth-child(4n+2) { grid-column: span 3; }
+  .cap-all:nth-child(4n+3) { grid-column: span 2; }
   .cap-all:hover { background: var(--bg-3); }
   .cap-all h4 { color: var(--amber); }
 
@@ -497,7 +500,7 @@
   .sk-targets dd { margin: 0; color: var(--ink-mute); overflow-wrap: anywhere; }
   .flow .tg.a { color: var(--azure); border-color: rgba(111,182,255,.3); background: rgba(111,182,255,.06); }
   .cta-also { gap: 8px 22px; }
-  @media (min-width: 821px) and (max-width: 1300px) { .nav-links { gap: 18px; margin-left: 18px; } .nav-links .new { display: none; } }
+  @media (min-width: 821px) and (max-width: 1300px) { .nav-links { gap: 18px; margin-left: 18px; } }
   @media (max-width: 1399px) { .nav-right .pill { display: none; } }
   @media (max-width: 1080px) { .sk-grid, .sk-map-body { grid-template-columns: 1fr; } .sk-panel { position: sticky; top: 68px; order: -1; min-height: 0; z-index: 3; } }
   @media (max-width: 820px) { .sk-panel { top: 116px; } }
@@ -507,6 +510,8 @@
   @media (max-width: 1080px) {
     .hero-grid, .arch, .install { grid-template-columns: 1fr; }
     .caps { grid-template-columns: repeat(2, 1fr); }
+    .cap-all:nth-child(n) { grid-column: auto; }
+    .cap-all:nth-child(2n+1) { grid-column: span 2; }
     .pillars { grid-template-columns: 1fr; }
     .hero h1 { font-size: 52px; }
     .cta h2 { font-size: 48px; }
@@ -515,7 +520,7 @@
   }
   @media (max-width: 560px) {
     .caps { grid-template-columns: 1fr; }
-    .cap-all { grid-column: auto; }
+    .cap-all:nth-child(n) { grid-column: auto; }
     .hero h1 { font-size: 42px; }
     .cta h2 { font-size: 36px; }
   }
@@ -547,8 +552,8 @@
   <div class="nav-links">
     <a href="#what">Overview</a>
     <a href="#capabilities">Capabilities</a>
-    <a href="#lsp">Language server <span class="new">New</span></a>
-    <a href="#skills">Agent skills <span class="new">New</span></a>
+    <a href="#lsp">Language server</a>
+    <a href="#skills">Agent skills</a>
     <a href="#install">Install</a>
     <a href="docs/">Docs</a>
     <a href="docs/reference.html">Reference</a>
@@ -576,7 +581,7 @@
       </h1>
       <p class="lede">
         MikroTik MCP is an open-source MCP server, the bridge between your AI assistant and your RouterOS fleet — let Claude, ChatGPT, or any
-        MCP-capable AI agent manage VLANs, IPv4 and IPv6 firewall rules, DHCP, NAT, WireGuard, and 24 other categories from a single
+        MCP-capable AI agent manage VLANs, IPv4 and IPv6 firewall rules, DHCP, NAT, WireGuard, and 25 other categories from a single
         prompt — on one router or across a whole fleet. No web UI clicks. No Winbox tabs.
       </p>
       <div class="hero-ctas">
@@ -591,8 +596,8 @@
         </a>
       </div>
       <div class="meta-row">
-        <div><b>30</b> tool categories</div>
-        <div><b>239</b> RouterOS tools</div>
+        <div><b>31</b> tool categories</div>
+        <div><b>253</b> RouterOS tools</div>
         <div><b>3</b> transports (stdio · SSE · HTTP)</div>
         <div><b>MIT</b> licensed</div>
       </div>
@@ -716,7 +721,7 @@
     <div class="band-head">
       <div>
         <div class="eyebrow">02 — Capabilities</div>
-        <h2>30 categories. Roughly everything you'd touch in Winbox.</h2>
+        <h2>31 categories. Roughly everything you'd touch in Winbox.</h2>
       </div>
       <p>Each category exposes typed tools — create, list, get, update, remove, plus category-specific
         verbs like <span style="color:var(--amber);font-family:var(--mono);font-size:13px">move_filter_rule</span>
@@ -847,9 +852,15 @@
       </a>
       <a class="cap" href="docs/reference.html#wireless">
         <svg class="cap-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5a10 10 0 0114 0"/><path d="M8 15.4a6 6 0 018 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg>
-        <span class="count">19 tools</span>
+        <span class="count">21 tools</span>
         <h4>Wireless</h4>
-        <p>Wi-Fi interfaces on RouterOS 7 and the legacy menu, passphrase, network scan, registration table.</p>
+        <p>Wi-Fi interfaces, security profiles and access lists on RouterOS 7, plus scan, monitor and registration table.</p>
+      </a>
+      <a class="cap" href="docs/reference.html#capsman">
+        <svg class="cap-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v5M5 18v-2.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V18M12 13v5"/><circle cx="5" cy="20" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="19" cy="20" r="1.6"/></svg>
+        <span class="count">12 tools</span>
+        <h4>CAPsMAN</h4>
+        <p>One controller for many access points: configuration profiles, provisioning rules and CAP mode on RouterOS 7 Wi-Fi.</p>
       </a>
       <a class="cap" href="docs/reference.html#interfaces">
         <svg class="cap-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 10V6a1 1 0 011-1h8a1 1 0 011 1v4"/><rect x="4" y="10" width="16" height="9" rx="1"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg>
@@ -907,9 +918,9 @@
       </a>
       <a class="cap cap-all" href="docs/reference.html">
         <svg class="cap-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        <span class="count">239 tools</span>
+        <span class="count">253 tools</span>
         <h4>Browse the full API reference</h4>
-        <p>Every tool with its parameters and a worked example, grouped into 30 categories.</p>
+        <p>Every tool with its parameters and a worked example, grouped into 31 categories.</p>
       </a>
     </div>
   </div>
