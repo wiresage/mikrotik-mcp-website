@@ -130,6 +130,8 @@
   .doc-main .flow { margin: 20px 0; }
   .st-badge { font: 11px var(--mono); }
 </style>
+<link rel="stylesheet" href="search.css?v=1" />
+<script defer src="search.js?v=1"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -515,7 +517,7 @@ guest-vlan.rsc:7:6: <span class="e">error</span>: ':set vlanId' needs 'vlanId' t
       generated from the database without reporting a single one that the router accepts. It does miss about 780 that the router
       rejects, almost all of the kinds below.</p>
 
-    <h3>What is not checked</h3>
+    <h3 id="what-is-not-checked">What is not checked</h3>
     <ul>
       <li><strong>Parameter values.</strong> RouterOS rejects some when it compiles — a bad value for a yes/no or enumerated parameter, a malformed item number. The server accepts what the router rejects here; it does not report what the router accepts.</li>
       <li><strong>Flags written with a value</strong> (<code>print detail=yes</code>) are reported only for commands that take no unnamed arguments, because the database cannot tell a flag from a parameter for the others.</li>

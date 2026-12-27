@@ -256,6 +256,8 @@
   .section-hd .meta b { color: var(--amber); font-weight: 500; }
   .section-intro { color: var(--ink-dim); font-size: 14.5px; margin: 6px 0 16px; }
 </style>
+<link rel="stylesheet" href="search.css?v=1" />
+<script defer src="search.js?v=1"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -390,7 +392,7 @@
       that does not exist), is reported as a failure with RouterOS's answer instead of a success message.
     </p>
 
-    <h2 style="margin-top:0">Categories</h2>
+    <h2 id="categories" style="margin-top:0">Categories</h2>
     <div class="cat-groups">
     <div class="cat-area" id="area-devices"><span>Devices</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/devices" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/devices" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
@@ -479,7 +481,7 @@
       <div class="meta"><b>1</b> tool<br>category 01</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_devices" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_devices</span>
@@ -497,7 +499,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-Configuring" class="tool">
       <div class="tool-head">
         <span class="verb update">configure</span>
         <span class="tname">Configuring the inventory</span>
@@ -537,7 +539,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-Selecting" class="tool">
       <div class="tool-head">
         <span class="verb read">select</span>
         <span class="tname">Selecting a device</span>
@@ -613,7 +615,7 @@
       </div>
     </div>
 
-    <div class="tool"><div class="tool-head"><span class="verb create">enable</span><span class="tname">enable_safe_mode</span></div>
+    <div id="tool-enable_safe_mode" class="tool"><div class="tool-head"><span class="verb create">enable</span><span class="tname">enable_safe_mode</span></div>
       <div class="tool-body"><p>Starts a safe-mode session; afterwards every tool call runs inside the one persistent
         shell until you commit or roll back, and a command that fails answers at once with RouterOS's error text. If the SSH
         connection fails or the router does not confirm the safe-mode session, the tool returns a tool error
@@ -621,7 +623,7 @@
         <div class="params"><div class="row"><span class="pname">—</span><span class="pkind">no params</span><span class="pdesc">Takes no arguments</span></div></div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">commit · rollback</span><span class="tname">commit_safe_mode · rollback_safe_mode</span></div>
+    <div id="tool-commit_safe_mode" class="tool"><div class="tool-head"><span class="verb update">commit · rollback</span><span class="tname">commit_safe_mode · rollback_safe_mode</span></div>
       <div class="tool-body"><p>Persist the journaled changes, or revert them immediately. Both are no-ops when safe mode
         isn't active — they return <code>"Safe mode is not active. Nothing to commit / roll back."</code> When the release
         cannot be confirmed, or the console state cannot be read, <code>commit_safe_mode</code> returns a tool error and leaves the
@@ -629,7 +631,7 @@
         console was no longer in safe mode when the commit started, it returns a tool error and sends nothing; check the
         configuration before relying on the changes.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">status</span><span class="tname">safe_mode_status</span></div>
+    <div id="tool-safe_mode_status" class="tool"><div class="tool-head"><span class="verb read">status</span><span class="tname">safe_mode_status</span></div>
       <div class="tool-body"><p>Reports whether a safe-mode session is currently active — e.g.
         <code>"Safe mode is ACTIVE. Changes are pending — NOT yet persisted…"</code> versus
         <code>"Safe mode is NOT active…"</code>.</p>
@@ -651,7 +653,7 @@
       </div>
       <div class="meta"><b>10</b> tools<br>category 03</div>
     </div>
-    <div class="tool">
+    <div id="tool-create_dhcp_pool" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_dhcp_pool · create_dhcp_network · create_dhcp_server</span>
@@ -667,10 +669,10 @@
         </div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_dhcp_servers · get_dhcp_server</span></div>
+    <div id="tool-list_dhcp_servers" class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_dhcp_servers · get_dhcp_server</span></div>
       <div class="tool-body"><p>List all DHCP servers or fetch one by name.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">leases · bindings</span><span class="tname">list_dhcp_leases · list_dhcpv6_bindings</span></div>
+    <div id="tool-list_dhcp_leases" class="tool"><div class="tool-head"><span class="verb read">leases · bindings</span><span class="tname">list_dhcp_leases · list_dhcpv6_bindings</span></div>
       <div class="tool-body"><p>Raw, detailed views of who actually holds an address — IPv4 DHCP <em>leases</em> and DHCPv6
         <em>bindings</em>. Identity filters match the <strong>active</strong> lease fields. Address and identity filters use
         substring matching; server, status, and lease time use exact matching.</p>
@@ -686,7 +688,7 @@
 <span class="fn">list_dhcpv6_bindings</span>(<span class="key">status_filter</span>=<span class="str">"bound"</span>, <span class="key">last_seen_within</span>=<span class="str">"1h"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">network update · remove</span><span class="tname">update_dhcp_network · remove_dhcp_network</span></div>
+    <div id="tool-update_dhcp_network" class="tool"><div class="tool-head"><span class="verb update">network update · remove</span><span class="tname">update_dhcp_network · remove_dhcp_network</span></div>
       <div class="tool-body"><p>Edit or delete a DHCP <em>network</em> record (the gateway/DNS half of the
         three-piece model), keyed by its <code>network</code> CIDR. <code>update</code> takes any of
         <code>gateway</code>, <code>netmask</code>, <code>dns_servers</code>, <code>domain</code>,
@@ -696,7 +698,7 @@
 <span class="fn">remove_dhcp_network</span>(<span class="key">network</span>=<span class="str">"192.168.100.0/24"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_dhcp_server</span></div>
+    <div id="tool-remove_dhcp_server" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_dhcp_server</span></div>
       <div class="tool-body"><p>Removes a DHCP server. The underlying pool and network records survive.</p></div>
     </div>
     <!-- ============ 04 DNS ============ -->
@@ -710,7 +712,7 @@
       </div>
       <div class="meta"><b>15</b> tools<br>category 04</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">set_dns_servers · add_dns_static · add_dns_regexp</span></div>
+    <div id="tool-set_dns_servers" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">set_dns_servers · add_dns_static · add_dns_regexp</span></div>
       <div class="tool-body"><p>Configure upstream resolvers, add static records, and define regex-based blocklists. An empty <code>servers</code> list given to <code>set_dns_servers</code> clears the upstream servers, and options left out keep their current value.
         <code>set_dns_servers</code> also accepts <code>allow_remote_requests</code>, cache tuning
         (<code>cache_size</code>, <code>cache_max_ttl</code>, <code>max_udp_packet_size</code>,
@@ -723,7 +725,7 @@
 <span class="fn">add_dns_static</span>(<span class="key">name</span>=<span class="str">"router.local"</span>, <span class="key">address</span>=<span class="str">"192.168.1.1"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">read · test</span><span class="tname">get_dns_settings · list_dns_static · get_dns_static · get_dns_cache · get_dns_cache_statistics · test_dns_query</span></div>
+    <div id="tool-get_dns_settings" class="tool"><div class="tool-head"><span class="verb read">read · test</span><span class="tname">get_dns_settings · list_dns_static · get_dns_static · get_dns_cache · get_dns_cache_statistics · test_dns_query</span></div>
       <div class="tool-body"><p>Inspect resolver settings, list or fetch static records, dump the cache and its statistics, and run a live test query.</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">test_dns_query</span>(<span class="key">name</span>=<span class="str">"example.com"</span>, <span class="key">server</span>=<span class="str">"8.8.8.8"</span>, <span class="key">type</span>=<span class="str">"A"</span>)</div>
         <p style="font-size:13px;color:var(--ink-mute);margin-top:10px">Test queries run through RouterOS
@@ -732,10 +734,10 @@
           lookups such as MX or TXT aren't supported by <code>:resolve</code>.</p>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · toggle · flush · export</span><span class="tname">update_dns_static · enable_dns_static · disable_dns_static · flush_dns_cache · export_dns_config</span></div>
+    <div id="tool-update_dns_static" class="tool"><div class="tool-head"><span class="verb update">update · toggle · flush · export</span><span class="tname">update_dns_static · enable_dns_static · disable_dns_static · flush_dns_cache · export_dns_config</span></div>
       <div class="tool-body"><p>Edit a static record, enable/disable it without deleting, clear the resolver cache, or dump the full DNS configuration to a file.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_dns_static</span></div>
+    <div id="tool-remove_dns_static" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_dns_static</span></div>
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">entry_id</span><span class="pkind req">required</span><span class="pdesc">Static record ID</span></div></div></div>
     </div>
 
@@ -751,7 +753,7 @@
       <div class="meta"><b>9</b> tools<br>category 05</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-create_filter_rule" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_filter_rule</span>
@@ -790,20 +792,20 @@
       </div>
     </div>
 
-    <div class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_filter_rules · get_filter_rule</span></div>
+    <div id="tool-list_filter_rules" class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_filter_rules · get_filter_rule</span></div>
       <div class="tool-body"><p>List rules with optional filters (chain, action, addresses, protocol, interface, disabled/invalid/dynamic), or fetch a single rule by ID.</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_filter_rules</span>(<span class="key">chain_filter</span>=<span class="str">"input"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · move · toggle</span><span class="tname">update_filter_rule · move_filter_rule · enable_filter_rule · disable_filter_rule</span></div>
+    <div id="tool-update_filter_rule" class="tool"><div class="tool-head"><span class="verb update">update · move · toggle</span><span class="tname">update_filter_rule · move_filter_rule · enable_filter_rule · disable_filter_rule</span></div>
       <div class="tool-body"><p>Edit a rule in place, reorder it within its chain (critical for ordered evaluation), or toggle it on/off without removing it. <code>update_filter_rule</code> takes <code>rule_id</code> plus the create fields except <code>place_before</code>; use <code>move_filter_rule</code> to change the position.</p>
         <div class="ex"><span class="lbl">Example — move rule to top</span><span class="fn">move_filter_rule</span>(<span class="key">rule_id</span>=<span class="str">"*1"</span>, <span class="key">destination</span>=<span class="num">0</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_filter_rule</span></div>
+    <div id="tool-remove_filter_rule" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_filter_rule</span></div>
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">rule_id</span><span class="pkind req">required</span><span class="pdesc">Rule ID</span></div></div></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">scaffold</span><span class="tname">create_basic_firewall_setup</span></div>
+    <div id="tool-create_basic_firewall_setup" class="tool"><div class="tool-head"><span class="verb create">scaffold</span><span class="tname">create_basic_firewall_setup</span></div>
       <div class="tool-body"><p>Creates a sensible baseline: accept established/related, drop invalid, accept ICMP,
         drop everything else on <code>input</code>. Useful for fresh routers.</p>
         <div class="params"><div class="row"><span class="pname">—</span><span class="pkind">no params</span><span class="pdesc">Takes no arguments</span></div></div>
@@ -825,7 +827,7 @@
       <div class="meta"><b>8</b> tools<br>category 06</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-create_ipv6_filter_rule" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_ipv6_filter_rule</span>
@@ -861,7 +863,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipv6_filter_rules" class="tool">
       <div class="tool-head">
         <span class="verb read">list · get</span>
         <span class="tname">list_ipv6_filter_rules · get_ipv6_filter_rule</span>
@@ -884,7 +886,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_ipv6_filter_rule" class="tool">
       <div class="tool-head">
         <span class="verb update">update · move · toggle</span>
         <span class="tname">update_ipv6_filter_rule · move_ipv6_filter_rule · enable_ipv6_filter_rule · disable_ipv6_filter_rule</span>
@@ -901,7 +903,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_ipv6_filter_rule" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_ipv6_filter_rule</span>
@@ -921,7 +923,7 @@
       </div>
       <div class="meta"><b>8</b> tools<br>category 07</div>
     </div>
-    <div class="tool">
+    <div id="tool-create_nat_rule" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_nat_rule</span>
@@ -954,16 +956,16 @@
         </div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_nat_rules · get_nat_rule</span></div>
+    <div id="tool-list_nat_rules" class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_nat_rules · get_nat_rule</span></div>
       <div class="tool-body"><p>Inspect NAT rules — optionally filtered by chain. <code>get</code> returns one rule's full record.</p>
         <div class="ex"><span class="lbl">Examples</span><span class="fn">list_nat_rules</span>(<span class="key">chain_filter</span>=<span class="str">"srcnat"</span>)
 <span class="fn">get_nat_rule</span>(<span class="key">rule_id</span>=<span class="str">"*1"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · move · toggle</span><span class="tname">update_nat_rule · move_nat_rule · enable_nat_rule · disable_nat_rule</span></div>
+    <div id="tool-update_nat_rule" class="tool"><div class="tool-head"><span class="verb update">update · move · toggle</span><span class="tname">update_nat_rule · move_nat_rule · enable_nat_rule · disable_nat_rule</span></div>
       <div class="tool-body"><p>Same edit / reorder / toggle surface as the firewall counterparts. <code>update_nat_rule</code> takes every create field except <code>place_before</code>; use <code>move_nat_rule</code> to change the position.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_nat_rule</span></div>
+    <div id="tool-remove_nat_rule" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_nat_rule</span></div>
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">rule_id</span><span class="pkind req">required</span><span class="pdesc">Rule ID</span></div></div></div>
     </div>
     <!-- ============ 08 FIREWALL RAW ============ -->
@@ -998,7 +1000,7 @@
       </tbody>
     </table>
 
-    <div class="tool">
+    <div id="tool-create_raw_rule" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_raw_rule · create_ipv6_raw_rule</span>
@@ -1030,7 +1032,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_raw_rules" class="tool">
       <div class="tool-head">
         <span class="verb read">list · get</span>
         <span class="tname">list_raw_rules · get_raw_rule</span>
@@ -1053,7 +1055,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_raw_rule" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_raw_rule · update_ipv6_raw_rule</span>
@@ -1070,7 +1072,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-enable_raw_rule" class="tool">
       <div class="tool-head">
         <span class="verb update">enable · disable · move</span>
         <span class="tname">enable_raw_rule · disable_raw_rule · move_raw_rule</span>
@@ -1088,7 +1090,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_raw_rule" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_raw_rule · remove_ipv6_raw_rule</span>
@@ -1135,7 +1137,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-create_address_list_entry" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_address_list_entry</span>
@@ -1156,7 +1158,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_address_list_entries" class="tool">
       <div class="tool-head">
         <span class="verb read">list · get</span>
         <span class="tname">list_address_list_entries · get_address_list_entry</span>
@@ -1178,7 +1180,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_address_list_entry" class="tool">
       <div class="tool-head">
         <span class="verb update">update · toggle</span>
         <span class="tname">update_address_list_entry · enable_address_list_entry · disable_address_list_entry</span>
@@ -1198,7 +1200,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_address_list_entry" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_address_list_entry</span>
@@ -1222,7 +1224,7 @@
       <div class="meta"><b>5</b> tools<br>category 10</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_connection_tracking_count" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_connection_tracking_count</span>
@@ -1240,7 +1242,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_connection_tracking_count</span>(<span class="key">protocol</span>=<span class="str">"tcp"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_firewall_connections" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_firewall_connections</span>
@@ -1259,7 +1261,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_firewall_connections</span>(<span class="key">src_address</span>=<span class="str">"192.168.88.0/24"</span>, <span class="key">limit</span>=<span class="num">20</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_firewall_connections" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_firewall_connections</span>
@@ -1276,7 +1278,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">remove_firewall_connections</span>(<span class="key">dst_address</span>=<span class="str">"203.0.113.9"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_connection_tracking_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_connection_tracking_settings</span>
@@ -1286,7 +1288,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_connection_tracking_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_connection_tracking_settings" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_connection_tracking_settings</span>
@@ -1321,7 +1323,7 @@
       <div class="meta"><b>6</b> tools<br>category 11</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_interfaces" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_interfaces</span>
@@ -1343,7 +1345,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_interface" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_interface</span>
@@ -1359,7 +1361,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-enable_interface" class="tool">
       <div class="tool-head">
         <span class="verb update">enable · disable</span>
         <span class="tname">enable_interface · disable_interface</span>
@@ -1375,7 +1377,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-monitor_interface_traffic" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">monitor_interface_traffic</span>
@@ -1388,7 +1390,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">monitor_interface_traffic</span>(<span class="key">name</span>=<span class="str">"ether1"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-monitor_ethernet_interface" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">monitor_ethernet_interface</span>
@@ -1413,7 +1415,7 @@
       <div class="meta"><b>5</b> tools<br>category 12</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-create_vlan_interface" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_vlan_interface</span>
@@ -1437,7 +1439,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_vlan_interfaces" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_vlan_interfaces</span>
@@ -1456,7 +1458,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_vlan_interface" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_vlan_interface</span>
@@ -1472,7 +1474,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_vlan_interface" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_vlan_interface</span>
@@ -1497,7 +1499,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_vlan_interface" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_vlan_interface</span>
@@ -1530,7 +1532,7 @@
       <div class="meta"><b>8</b> tools<br>category 13</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_bridge_vlans" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_bridge_vlans</span>
@@ -1548,7 +1550,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-add_bridge_vlan" class="tool">
       <div class="tool-head">
         <span class="verb create">add</span>
         <span class="tname">add_bridge_vlan</span>
@@ -1569,7 +1571,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_bridge_vlan" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_bridge_vlan</span>
@@ -1591,7 +1593,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_bridge_vlan" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_bridge_vlan</span>
@@ -1608,7 +1610,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_bridge_ports" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_bridge_ports</span>
@@ -1625,7 +1627,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-update_bridge_port" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_bridge_port</span>
@@ -1649,7 +1651,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_bridges" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_bridges</span>
@@ -1662,7 +1664,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_bridges</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_bridge" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_bridge</span>
@@ -1698,7 +1700,7 @@
       </div>
       <div class="meta"><b>15</b> tools<br>category 14</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_wireguard_interface</span></div>
+    <div id="tool-create_wireguard_interface" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_wireguard_interface</span></div>
       <div class="tool-body"><p>Stands up a WireGuard interface. If no private key is supplied, one is generated; read the
         matching public key back via <code>get_wireguard_interface</code>.</p>
         <div class="params">
@@ -1711,13 +1713,13 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_wireguard_interface</span>(<span class="key">name</span>=<span class="str">"wg0"</span>, <span class="key">listen_port</span>=<span class="num">13231</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">interface read</span><span class="tname">list_wireguard_interfaces · get_wireguard_interface</span></div>
+    <div id="tool-list_wireguard_interfaces" class="tool"><div class="tool-head"><span class="verb read">interface read</span><span class="tname">list_wireguard_interfaces · get_wireguard_interface</span></div>
       <div class="tool-body"><p>List all WireGuard interfaces or fetch one — the latter includes the device's public key for clients to use.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">interface update · toggle · remove</span><span class="tname">update_wireguard_interface · enable_wireguard_interface · disable_wireguard_interface · remove_wireguard_interface</span></div>
+    <div id="tool-update_wireguard_interface" class="tool"><div class="tool-head"><span class="verb update">interface update · toggle · remove</span><span class="tname">update_wireguard_interface · enable_wireguard_interface · disable_wireguard_interface · remove_wireguard_interface</span></div>
       <div class="tool-body"><p>Edit, toggle, or remove an interface. Removing an interface also deletes all of its peers.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">peer add</span><span class="tname">add_wireguard_peer</span></div>
+    <div id="tool-add_wireguard_peer" class="tool"><div class="tool-head"><span class="verb create">peer add</span><span class="tname">add_wireguard_peer</span></div>
       <div class="tool-body"><p>Attaches a peer to an interface.</p>
         <div class="params">
           <div class="row"><span class="pname">interface</span><span class="pkind req">required</span><span class="pdesc">WireGuard interface name</span></div>
@@ -1730,13 +1732,13 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">add_wireguard_peer</span>(<span class="key">interface</span>=<span class="str">"wg0"</span>, <span class="key">public_key</span>=<span class="str">"&lt;peer-pubkey&gt;"</span>, <span class="key">allowed_address</span>=<span class="str">"10.0.0.2/32"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">peer read</span><span class="tname">list_wireguard_peers · get_wireguard_peer</span></div>
+    <div id="tool-list_wireguard_peers" class="tool"><div class="tool-head"><span class="verb read">peer read</span><span class="tname">list_wireguard_peers · get_wireguard_peer</span></div>
       <div class="tool-body"><p>Inspect peers and their handshake state.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">peer update · toggle · remove</span><span class="tname">update_wireguard_peer · enable_wireguard_peer · disable_wireguard_peer · remove_wireguard_peer</span></div>
+    <div id="tool-update_wireguard_peer" class="tool"><div class="tool-head"><span class="verb update">peer update · toggle · remove</span><span class="tname">update_wireguard_peer · enable_wireguard_peer · disable_wireguard_peer · remove_wireguard_peer</span></div>
       <div class="tool-body"><p>Edit, toggle, or remove peers. Identifiers are RouterOS peer IDs.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">generate</span><span class="tname">generate_wireguard_client_config</span></div>
+    <div id="tool-generate_wireguard_client_config" class="tool"><div class="tool-head"><span class="verb create">generate</span><span class="tname">generate_wireguard_client_config</span></div>
       <div class="tool-body"><p>Produces a complete client <code>.conf</code> (the <code>[Interface]</code> / <code>[Peer]</code> blocks) ready to paste into a WireGuard client. This tool only formats text locally — it does <strong>not</strong> contact the router, so first use <code>get_wireguard_interface</code> for the server's public key and <code>add_wireguard_peer</code> to register the client.</p>
         <div class="params">
           <div class="row"><span class="pname">client_private_key</span><span class="pkind req">required</span><span class="pdesc">Client's private key</span></div>
@@ -1748,7 +1750,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-Setting" class="tool">
       <div class="tool-head">
         <span class="verb create">walkthrough</span>
         <span class="tname">Setting up a WireGuard server</span>
@@ -1786,7 +1788,7 @@
       <div class="meta"><b>21</b> tools<br>category 15</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-check_wireless_support" class="tool">
       <div class="tool-head">
         <span class="verb read">support</span>
         <span class="tname">check_wireless_support</span>
@@ -1798,7 +1800,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_wireless_interface" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_wireless_interface</span>
@@ -1816,7 +1818,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_wireless_interface</span>(<span class="key">name</span>=<span class="str">"guest"</span>, <span class="key">ssid</span>=<span class="str">"Guest"</span>, <span class="key">master_interface</span>=<span class="str">"wifi1"</span>, <span class="key">security_profile</span>=<span class="str">"guest-sec"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_wireless_interfaces" class="tool">
       <div class="tool-head">
         <span class="verb read">list · get</span>
         <span class="tname">list_wireless_interfaces · get_wireless_interface</span>
@@ -1832,7 +1834,7 @@
 <span class="fn">get_wireless_interface</span>(<span class="key">name</span>=<span class="str">"wlan1"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_wireless_interface" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_wireless_interface</span>
@@ -1848,7 +1850,7 @@
 <span class="fn">update_wireless_interface</span>(<span class="key">name</span>=<span class="str">"wifi1"</span>, <span class="key">configuration_manager</span>=<span class="str">"capsman-or-local"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-set_wireless_passphrase" class="tool">
       <div class="tool-head">
         <span class="verb update">passphrase</span>
         <span class="tname">set_wireless_passphrase</span>
@@ -1863,7 +1865,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">set_wireless_passphrase</span>(<span class="key">name</span>=<span class="str">"wlan1"</span>, <span class="key">passphrase</span>=<span class="str">"change-me"</span>, <span class="key">authentication_types</span>=<span class="str">"wpa2-psk"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-enable_wireless_interface" class="tool">
       <div class="tool-head">
         <span class="verb update">toggle · remove</span>
         <span class="tname">enable_wireless_interface · disable_wireless_interface · remove_wireless_interface</span>
@@ -1875,7 +1877,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-scan_wireless_networks" class="tool">
       <div class="tool-head">
         <span class="verb read">scan · registration</span>
         <span class="tname">scan_wireless_networks · get_wireless_registration_table</span>
@@ -1891,7 +1893,7 @@
 <span class="fn">get_wireless_registration_table</span>(<span class="key">interface</span>=<span class="str">"wlan1"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-monitor_wireless_interface" class="tool">
       <div class="tool-head">
         <span class="verb read">monitor</span>
         <span class="tname">monitor_wireless_interface · monitor_wireless_frequency</span>
@@ -1906,7 +1908,7 @@
 <span class="fn">monitor_wireless_frequency</span>(<span class="key">interface</span>=<span class="str">"wlan1"</span>, <span class="key">duration</span>=<span class="num">5</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_wireless_security_profile" class="tool">
       <div class="tool-head">
         <span class="verb create">security profiles</span>
         <span class="tname">create_wireless_security_profile · list_wireless_security_profiles · get_wireless_security_profile · set_wireless_security_profile · remove_wireless_security_profile</span>
@@ -1923,7 +1925,7 @@
 <span class="fn">set_wireless_security_profile</span>(<span class="key">interface_name</span>=<span class="str">"wifi1"</span>, <span class="key">security_profile</span>=<span class="str">"guest-sec"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_wireless_access_list" class="tool">
       <div class="tool-head">
         <span class="verb update">access list</span>
         <span class="tname">create_wireless_access_list · list_wireless_access_list · remove_wireless_access_list_entry</span>
@@ -1958,7 +1960,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_wifi_capsman" class="tool">
       <div class="tool-head">
         <span class="verb update">controller</span>
         <span class="tname">get_wifi_capsman · set_wifi_capsman</span>
@@ -1976,7 +1978,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">set_wifi_capsman</span>(<span class="key">enabled</span>=<span class="num">true</span>, <span class="key">interfaces</span>=[<span class="str">"bridge1"</span>])</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_wifi_remote_caps" class="tool">
       <div class="tool-head">
         <span class="verb read">remote caps</span>
         <span class="tname">list_wifi_remote_caps</span>
@@ -1988,7 +1990,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_wifi_configuration" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_wifi_configuration</span>
@@ -2010,7 +2012,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_wifi_configuration</span>(<span class="key">name</span>=<span class="str">"cfg-guest"</span>, <span class="key">ssid</span>=<span class="str">"Guest"</span>, <span class="key">country</span>=<span class="str">"Netherlands"</span>, <span class="key">security</span>=<span class="str">"sec-guest"</span>, <span class="key">datapath_vlan_id</span>=<span class="num">20</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_wifi_configurations" class="tool">
       <div class="tool-head">
         <span class="verb update">list · update</span>
         <span class="tname">list_wifi_configurations · update_wifi_configuration</span>
@@ -2020,7 +2022,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_wifi_configuration</span>(<span class="key">name</span>=<span class="str">"cfg-home"</span>, <span class="key">ssid</span>=<span class="str">"Home-2"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_wifi_configuration" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_wifi_configuration</span>
@@ -2032,7 +2034,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_wifi_provisioning_rule" class="tool">
       <div class="tool-head">
         <span class="verb create">provisioning</span>
         <span class="tname">create_wifi_provisioning_rule</span>
@@ -2051,7 +2053,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_wifi_provisioning_rule</span>(<span class="key">action</span>=<span class="str">"create-dynamic-enabled"</span>, <span class="key">master_configuration</span>=<span class="str">"cfg-home"</span>, <span class="key">slave_configurations</span>=[<span class="str">"cfg-guest"</span>])</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_wifi_provisioning_rules" class="tool">
       <div class="tool-head">
         <span class="verb update">list · remove</span>
         <span class="tname">list_wifi_provisioning_rules · remove_wifi_provisioning_rule</span>
@@ -2063,7 +2065,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_wifi_cap" class="tool">
       <div class="tool-head">
         <span class="verb update">access point</span>
         <span class="tname">get_wifi_cap · set_wifi_cap</span>
@@ -2094,7 +2096,7 @@
       <div class="meta"><b>3</b> tools<br>category 17</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_poe_monitor" class="tool">
       <div class="tool-head">
         <span class="verb read">monitor</span>
         <span class="tname">get_poe_monitor</span>
@@ -2112,7 +2114,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_poe" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_poe</span>
@@ -2130,7 +2132,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_poe_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_poe_settings</span>
@@ -2157,7 +2159,7 @@
       </div>
       <div class="meta"><b>4</b> tools<br>category 18</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">add</span><span class="tname">add_ip_address</span></div>
+    <div id="tool-add_ip_address" class="tool"><div class="tool-head"><span class="verb create">add</span><span class="tname">add_ip_address</span></div>
       <div class="tool-body"><p>Bind an address to an interface.</p>
         <div class="params">
           <div class="row"><span class="pname">address</span><span class="pkind req">required</span><span class="pdesc">CIDR, e.g. <code>192.168.100.1/24</code></span></div>
@@ -2169,10 +2171,10 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">add_ip_address</span>(<span class="key">address</span>=<span class="str">"192.168.100.1/24"</span>, <span class="key">interface</span>=<span class="str">"vlan100"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_ip_addresses · get_ip_address</span></div>
+    <div id="tool-list_ip_addresses" class="tool"><div class="tool-head"><span class="verb read">list · get</span><span class="tname">list_ip_addresses · get_ip_address</span></div>
       <div class="tool-body"><p>Inspect bindings — <code>list</code> takes optional filters (by interface, address, network, dynamic flag, or disabled-only); <code>get</code> returns one address record by ID.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_ip_address</span></div>
+    <div id="tool-remove_ip_address" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_ip_address</span></div>
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">address_id</span><span class="pkind req">required</span><span class="pdesc">RouterOS address record ID</span></div></div></div>
     </div>
 
@@ -2190,7 +2192,7 @@
       <div class="meta"><b>4</b> tools<br>category 19</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-add_ipv6_address" class="tool">
       <div class="tool-head">
         <span class="verb create">add</span>
         <span class="tname">add_ipv6_address</span>
@@ -2214,7 +2216,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipv6_addresses" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipv6_addresses</span>
@@ -2236,7 +2238,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_ipv6_address" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_ipv6_address</span>
@@ -2253,7 +2255,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-remove_ipv6_address" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_ipv6_address</span>
@@ -2279,7 +2281,7 @@
       </div>
       <div class="meta"><b>7</b> tools<br>category 20</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_ip_pool</span></div>
+    <div id="tool-create_ip_pool" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_ip_pool</span></div>
       <div class="tool-body"><div class="params">
         <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Pool name</span></div>
         <div class="row"><span class="pname">ranges</span><span class="pkind req">required</span><span class="pdesc">e.g. <code>"192.168.1.100-192.168.1.200"</code></span></div>
@@ -2289,15 +2291,15 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_ip_pool</span>(<span class="key">name</span>=<span class="str">"dhcp-pool"</span>, <span class="key">ranges</span>=<span class="str">"192.168.1.100-192.168.1.200"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">list · get · used</span><span class="tname">list_ip_pools · get_ip_pool · list_ip_pool_used</span></div>
+    <div id="tool-list_ip_pools" class="tool"><div class="tool-head"><span class="verb read">list · get · used</span><span class="tname">list_ip_pools · get_ip_pool · list_ip_pool_used</span></div>
       <div class="tool-body"><p>Inspect pool definitions, fetch a single pool by name, plus the live used-address table (which addresses are currently leased from a pool). <code>list_ip_pools</code> accepts <code>name_filter</code> / <code>ranges_filter</code> / <code>include_used</code>; <code>list_ip_pool_used</code> filters by <code>pool_name</code>, <code>address_filter</code>, <code>mac_filter</code>, and <code>info_filter</code>.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · expand</span><span class="tname">update_ip_pool · expand_ip_pool</span></div>
+    <div id="tool-update_ip_pool" class="tool"><div class="tool-head"><span class="verb update">update · expand</span><span class="tname">update_ip_pool · expand_ip_pool</span></div>
       <div class="tool-body"><p><code>update</code> edits a pool's <code>name</code> (rename via <code>new_name</code>), ranges, or next-pool chain; <code>expand</code> appends additional ranges without disrupting existing leases.</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">expand_ip_pool</span>(<span class="key">name</span>=<span class="str">"dhcp-pool"</span>, <span class="key">additional_ranges</span>=<span class="str">"192.168.1.201-192.168.1.250"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_ip_pool</span></div>
+    <div id="tool-remove_ip_pool" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_ip_pool</span></div>
       <div class="tool-body"><p>Remove a pool. Servers using it will refuse new leases.</p></div>
     </div>
 
@@ -2314,7 +2316,7 @@
       <div class="meta"><b>6</b> tools<br>category 21</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_arp_entries" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_arp_entries</span>
@@ -2333,7 +2335,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipv6_neighbors" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipv6_neighbors</span>
@@ -2351,7 +2353,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_discovered_neighbors" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_discovered_neighbors</span>
@@ -2367,7 +2369,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_discovered_neighbors</span>(<span class="key">interface_filter</span>=<span class="str">"ether1"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_discovered_neighbor" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_discovered_neighbor</span>
@@ -2380,7 +2382,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_discovered_neighbor</span>(<span class="key">identifier</span>=<span class="str">"AA:BB:CC:DD:EE:FF"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_neighbor_discovery_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_neighbor_discovery_settings</span>
@@ -2390,7 +2392,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_neighbor_discovery_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_neighbor_discovery_settings" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_neighbor_discovery_settings</span>
@@ -2418,7 +2420,7 @@
       <div class="meta"><b>1</b> tool<br>category 22</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ip_services" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ip_services</span>
@@ -2446,7 +2448,7 @@
       </div>
       <div class="meta"><b>10</b> tools<br>category 23</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">get_logs · get_logs_by_severity · get_logs_by_topic · search_logs · get_system_events · get_security_logs · get_log_statistics</span></div>
+    <div id="tool-get_logs" class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">get_logs · get_logs_by_severity · get_logs_by_topic · search_logs · get_system_events · get_security_logs · get_log_statistics</span></div>
       <div class="tool-body"><p>Seven lenses on the log buffer — by topic, by severity
         (<code>debug</code>/<code>info</code>/<code>warning</code>/<code>error</code>/<code>critical</code>),
         free-text search, system events, the security topic, or aggregate stats.
@@ -2457,10 +2459,10 @@
 <span class="fn">search_logs</span>(<span class="key">search_term</span>=<span class="str">"login failure"</span>, <span class="key">case_sensitive</span>=<span class="num">false</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">stream · export</span><span class="tname">monitor_logs · export_logs</span></div>
+    <div id="tool-monitor_logs" class="tool"><div class="tool-head"><span class="verb create">stream · export</span><span class="tname">monitor_logs · export_logs</span></div>
       <div class="tool-body"><p><code>monitor_logs</code> watches for new log entries for <code>duration</code> seconds (default 10, capped at 60) and returns the ones that arrived. <code>export_logs</code> writes the logs to a <code>.txt</code> file on the router; <code>filename</code> defaults to <code>logs_export_&lt;timestamp&gt;</code> and RouterOS adds the extension.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">clear</span><span class="tname">clear_logs</span></div>
+    <div id="tool-clear_logs" class="tool"><div class="tool-head"><span class="verb delete">clear</span><span class="tname">clear_logs</span></div>
       <div class="tool-body"><p>Clears the in-memory log buffer. Doesn't affect file-backed logs.</p></div>
     </div>
 
@@ -2475,7 +2477,7 @@
       <div class="meta"><b>1</b> tool<br>category 24</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_netwatch" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_netwatch</span>
@@ -2525,7 +2527,7 @@
       <li>A quiet router is an answer, not a failure: torch, the sniffer and a profile per core print a row only for what they saw, so when nothing matched the tools say so (<code>No traffic matched on ether1 during the 4 seconds.</code>). Ping and traceroute always print something, so for them no output at all is a failure.</li>
     </ul>
 
-    <div class="tool">
+    <div id="tool-ping" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">ping</span>
@@ -2548,7 +2550,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-traceroute" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">traceroute</span>
@@ -2571,7 +2573,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-torch" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">torch</span>
@@ -2592,7 +2594,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-sniff_packets" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">sniff_packets</span>
@@ -2612,7 +2614,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-profile_cpu" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">profile_cpu</span>
@@ -2639,18 +2641,18 @@
       </div>
       <div class="meta"><b>19</b> tools<br>category 26</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">simple queue</span><span class="tname">create_simple_queue · list_simple_queues · get_simple_queue · update_simple_queue · remove_simple_queue · enable_simple_queue · disable_simple_queue</span></div>
+    <div id="tool-create_simple_queue" class="tool"><div class="tool-head"><span class="verb create">simple queue</span><span class="tname">create_simple_queue · list_simple_queues · get_simple_queue · update_simple_queue · remove_simple_queue · enable_simple_queue · disable_simple_queue</span></div>
       <div class="tool-body"><p>Per-target rate limits — the simplest way to throttle a host or subnet. <code>max_limit</code> takes
         an upload/download pair like <code>"10M/20M"</code>.</p>
         <div class="ex"><span class="lbl">Example — limit a host to 10M/20M</span><span class="fn">create_simple_queue</span>(<span class="key">name</span>=<span class="str">"limit-guest"</span>, <span class="key">target</span>=<span class="str">"192.168.100.0/24"</span>, <span class="key">max_limit</span>=<span class="str">"10M/20M"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">queue tree</span><span class="tname">create_queue_tree · list_queue_trees · get_queue_tree · update_queue_tree · remove_queue_tree · enable_queue_tree · disable_queue_tree</span></div>
+    <div id="tool-create_queue_tree" class="tool"><div class="tool-head"><span class="verb create">queue tree</span><span class="tname">create_queue_tree · list_queue_trees · get_queue_tree · update_queue_tree · remove_queue_tree · enable_queue_tree · disable_queue_tree</span></div>
       <div class="tool-body"><p>Hierarchical HTB shaping. Attach to a <code>parent</code>, match traffic by <code>packet_mark</code>,
         set <code>max_limit</code> / <code>limit_at</code> / burst, and <code>priority</code> (1–8).</p>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">queue type</span><span class="tname">create_queue_type · list_queue_types · get_queue_type · update_queue_type · remove_queue_type</span></div>
+    <div id="tool-create_queue_type" class="tool"><div class="tool-head"><span class="verb create">queue type</span><span class="tname">create_queue_type · list_queue_types · get_queue_type · update_queue_type · remove_queue_type</span></div>
       <div class="tool-body"><p>Define reusable queue disciplines. <code>kind</code> (default <code>cake</code>) is one of <code>cake</code>,
         <code>fq-codel</code>, <code>sfq</code>, <code>red</code>, <code>pcq</code>, <code>pfifo</code>,
         <code>bfifo</code>, … each with its own tuning parameters (e.g. <code>cake_flowmode</code>/<code>cake_nat</code>/<code>cake_overhead</code>
@@ -2669,7 +2671,7 @@
       </div>
       <div class="meta"><b>14</b> tools<br>category 27</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_route · add_default_route · add_blackhole_route</span></div>
+    <div id="tool-add_route" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_route · add_default_route · add_blackhole_route</span></div>
       <div class="tool-body"><p>Three flavors of route creation. <code>add_route</code> takes <code>dst_address</code> +
         <code>gateway</code> (plus optional <code>distance</code>, <code>scope</code>,
         <code>routing_table</code>, <code>pref_src</code>, <code>check_gateway</code>, …). On RouterOS 7
@@ -2680,15 +2682,15 @@
 <span class="fn">add_route</span>(<span class="key">dst_address</span>=<span class="str">"10.0.0.0/8"</span>, <span class="key">gateway</span>=<span class="str">"192.168.1.254"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_routes · get_route · check_route_path · get_routing_table · get_route_cache · get_route_statistics</span></div>
+    <div id="tool-list_routes" class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_routes · get_route · check_route_path · get_routing_table · get_route_cache · get_route_statistics</span></div>
       <div class="tool-body"><p>Inspect the routing table from several angles: list all, single route, path check (which route MikroTik would use to reach a destination), full table dump (<code>table_name</code> defaults to <code>"main"</code>), the kernel route cache, and aggregate statistics.</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">check_route_path</span>(<span class="key">destination</span>=<span class="str">"8.8.8.8"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · toggle · flush</span><span class="tname">update_route · enable_route · disable_route · flush_route_cache</span></div>
+    <div id="tool-update_route" class="tool"><div class="tool-head"><span class="verb update">update · toggle · flush</span><span class="tname">update_route · enable_route · disable_route · flush_route_cache</span></div>
       <div class="tool-body"><p>Edit a route in place, toggle individual routes by ID, or flush the route cache.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_route</span></div>
+    <div id="tool-remove_route" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_route</span></div>
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">route_id</span><span class="pkind req">required</span><span class="pdesc">RouterOS route ID</span></div></div></div>
     </div>
 
@@ -2702,7 +2704,7 @@
       <div class="meta"><b>8</b> tools<br>category 28</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_system_resource" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_system_resource</span>
@@ -2715,7 +2717,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_system_health" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_system_health</span>
@@ -2728,7 +2730,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_system_clock" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_system_clock</span>
@@ -2741,7 +2743,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_system_routerboard" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_system_routerboard</span>
@@ -2754,7 +2756,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_system_packages" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_system_packages</span>
@@ -2767,7 +2769,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_system_package_update" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_system_package_update</span>
@@ -2779,7 +2781,7 @@
         </div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-check_system_package_update" class="tool">
       <div class="tool-head">
         <span class="verb update">check</span>
         <span class="tname">check_system_package_update</span>
@@ -2789,7 +2791,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">check_system_package_update</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-download_system_package_update" class="tool">
       <div class="tool-head">
         <span class="verb update">download</span>
         <span class="tname">download_system_package_update</span>
@@ -2810,7 +2812,7 @@
       <div class="meta"><b>2</b> tools<br>category 29</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_schedulers" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_schedulers</span>
@@ -2828,7 +2830,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_scripts" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_scripts</span>
@@ -2856,7 +2858,7 @@
       </div>
       <div class="meta"><b>10</b> tools<br>category 30</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_backup · create_export · export_section</span></div>
+    <div id="tool-create_backup" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_backup · create_export · export_section</span></div>
       <div class="tool-body"><p>Three formats: a binary <code>.backup</code> (full snapshot), a <code>.rsc</code> export (declarative,
         choose <code>rsc</code>/<code>json</code>/<code>xml</code> and full/compact/verbose), or a single-section dump.
         <code>export_section</code> is a <strong>genuine read</strong> — it returns the section as an export
@@ -2868,15 +2870,15 @@
 <span class="fn">export_section</span>(<span class="key">section</span>=<span class="str">"ip firewall filter"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_backups · backup_info · download_file</span></div>
+    <div id="tool-list_backups" class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_backups · backup_info · download_file</span></div>
       <div class="tool-body"><p>List backup files, inspect a backup's metadata, and download files off the device.
         <code>download_file</code> pulls the raw bytes over <strong>SFTP</strong> and returns them base64-encoded,
         so binary <code>.backup</code> files survive the round-trip intact alongside text <code>.rsc</code> exports.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">restore · import · upload</span><span class="tname">restore_backup · import_configuration · upload_file</span></div>
+    <div id="tool-restore_backup" class="tool"><div class="tool-head"><span class="verb update">restore · import · upload</span><span class="tname">restore_backup · import_configuration · upload_file</span></div>
       <div class="tool-body"><p>Restore a binary backup (pass <code>password</code> for an encrypted backup), import a <code>.rsc</code> config, or upload an arbitrary file to the device — <code>upload_file</code> takes base64 content and writes the decoded bytes over <strong>SFTP</strong>.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_file</span></div>
+    <div id="tool-remove_file" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_file</span></div>
       <div class="tool-body"><p>Removes any file from the device's filesystem.</p></div>
     </div>
 
@@ -2891,7 +2893,7 @@
       <div class="meta"><b>13</b> tools<br>category 31</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_certificates" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_certificates</span>
@@ -2907,7 +2909,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_certificates</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_certificate" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_certificate</span>
@@ -2920,7 +2922,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-check_certificate_expiry" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">check_certificate_expiry</span>
@@ -2933,7 +2935,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">check_certificate_expiry</span>(<span class="key">days</span>=<span class="num">14</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_certificate" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_certificate</span>
@@ -2952,7 +2954,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_certificate</span>(<span class="key">name</span>=<span class="str">"lan-ca"</span>, <span class="key">common_name</span>=<span class="str">"lan-ca"</span>, <span class="key">key_usage</span>=<span class="str">"key-cert-sign,crl-sign"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-sign_certificate" class="tool">
       <div class="tool-head">
         <span class="verb create">sign</span>
         <span class="tname">sign_certificate</span>
@@ -2966,7 +2968,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">sign_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>, <span class="key">ca</span>=<span class="str">"lan-ca"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-request_acme_certificate" class="tool">
       <div class="tool-head">
         <span class="verb create">request</span>
         <span class="tname">request_acme_certificate</span>
@@ -2981,7 +2983,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">request_acme_certificate</span>(<span class="key">domain_names</span>=[<span class="str">"vpn.example.com"</span>])</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-import_certificate" class="tool">
       <div class="tool-head">
         <span class="verb create">import</span>
         <span class="tname">import_certificate</span>
@@ -2995,7 +2997,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">import_certificate</span>(<span class="key">file_name</span>=<span class="str">"server.p12"</span>, <span class="key">passphrase</span>=<span class="str">"..."</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-export_certificate" class="tool">
       <div class="tool-head">
         <span class="verb update">export</span>
         <span class="tname">export_certificate</span>
@@ -3011,7 +3013,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">export_certificate</span>(<span class="key">name</span>=<span class="str">"lan-ca"</span>, <span class="key">file_name</span>=<span class="str">"lan-ca"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_certificate" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_certificate</span>
@@ -3026,7 +3028,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>, <span class="key">trusted</span>=<span class="num">true</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_certificate" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_certificate</span>
@@ -3040,7 +3042,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">remove_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_crl" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_crl</span>
@@ -3050,7 +3052,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_crl</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_certificate_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_certificate_settings</span>
@@ -3060,7 +3062,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_certificate_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_certificate_settings" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_certificate_settings</span>
@@ -3087,7 +3089,7 @@
       <div class="meta"><b>9</b> tools<br>category 32</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-check_clock_sync" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">check_clock_sync</span>
@@ -3097,7 +3099,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">check_clock_sync</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_ntp_status" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_ntp_status</span>
@@ -3107,7 +3109,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_status</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_ntp_client_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_ntp_client_settings</span>
@@ -3117,7 +3119,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_client_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_ntp_client" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_ntp_client</span>
@@ -3132,7 +3134,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_ntp_client</span>(<span class="key">enabled</span>=<span class="num">true</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-add_ntp_server" class="tool">
       <div class="tool-head">
         <span class="verb create">add</span>
         <span class="tname">add_ntp_server</span>
@@ -3148,7 +3150,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">add_ntp_server</span>(<span class="key">address</span>=<span class="str">"pool.ntp.org"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_ntp_server" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_ntp_server</span>
@@ -3161,7 +3163,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">remove_ntp_server</span>(<span class="key">address</span>=<span class="str">"pool.ntp.org"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_ntp_server_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_ntp_server_settings</span>
@@ -3171,7 +3173,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_server_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_ntp_server" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_ntp_server</span>
@@ -3189,7 +3191,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_ntp_server</span>(<span class="key">enabled</span>=<span class="num">true</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_system_clock" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_system_clock</span>
@@ -3214,26 +3216,26 @@
       </div>
       <div class="meta"><b>18</b> tools<br>category 33</div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_user · add_user_group</span></div>
+    <div id="tool-add_user" class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_user · add_user_group</span></div>
       <div class="tool-body"><p>Create users and permission groups. Groups take a <code>policy</code> list (e.g. <code>read,write,ssh</code>).</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">add_user</span>(<span class="key">name</span>=<span class="str">"automation"</span>, <span class="key">password</span>=<span class="str">"SecurePass123"</span>, <span class="key">group</span>=<span class="str">"write"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_users · get_user · list_user_groups · get_user_group · get_active_users</span></div>
+    <div id="tool-list_users" class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">list_users · get_user · list_user_groups · get_user_group · get_active_users</span></div>
       <div class="tool-body"><p>Inspect users, groups, and currently-connected sessions.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">update · toggle</span><span class="tname">update_user · enable_user · disable_user · update_user_group · disconnect_user</span></div>
+    <div id="tool-update_user" class="tool"><div class="tool-head"><span class="verb update">update · toggle</span><span class="tname">update_user · enable_user · disable_user · update_user_group · disconnect_user</span></div>
       <div class="tool-body"><p>Edit users / groups, toggle accounts, or forcibly disconnect an active session.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb update">ssh keys</span><span class="tname">set_user_ssh_keys · list_user_ssh_keys · remove_user_ssh_key</span></div>
+    <div id="tool-set_user_ssh_keys" class="tool"><div class="tool-head"><span class="verb update">ssh keys</span><span class="tname">set_user_ssh_keys · list_user_ssh_keys · remove_user_ssh_key</span></div>
       <div class="tool-body"><p>Import a user's SSH public key (key-based auth), list installed keys, or remove one by ID.</p>
         <div class="ex"><span class="lbl">Example</span><span class="fn">set_user_ssh_keys</span>(<span class="key">username</span>=<span class="str">"automation"</span>, <span class="key">key_file</span>=<span class="str">"id_ed25519.pub"</span>)</div>
       </div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb read">export</span><span class="tname">export_user_config</span></div>
+    <div id="tool-export_user_config" class="tool"><div class="tool-head"><span class="verb read">export</span><span class="tname">export_user_config</span></div>
       <div class="tool-body"><p>Dumps the full user / group configuration to a file.</p></div>
     </div>
-    <div class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_user · remove_user_group</span></div>
+    <div id="tool-remove_user" class="tool"><div class="tool-head"><span class="verb delete">remove</span><span class="tname">remove_user · remove_user_group</span></div>
       <div class="tool-body"><p>Remove a user or a group.</p></div>
     </div>
 
@@ -3248,7 +3250,7 @@
       <div class="meta"><b>6</b> tools<br>category 34</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipsec_peers" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipsec_peers</span>
@@ -3264,7 +3266,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipsec_policies" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipsec_policies</span>
@@ -3281,7 +3283,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipsec_profiles" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipsec_profiles</span>
@@ -3297,7 +3299,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ipsec_proposals" class="tool">
       <div class="tool-head">
         <span class="verb read">list</span>
         <span class="tname">list_ipsec_proposals</span>
@@ -3313,7 +3315,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_ipsec_active_peers" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_ipsec_active_peers</span>
@@ -3330,7 +3332,7 @@
       </div>
     </div>
 
-    <div class="tool">
+    <div id="tool-get_ipsec_installed_sa" class="tool">
       <div class="tool-head">
         <span class="verb read">get</span>
         <span class="tname">get_ipsec_installed_sa</span>
@@ -3357,7 +3359,7 @@
       <div class="meta"><b>16</b> tools<br>category 35</div>
     </div>
 
-    <div class="tool">
+    <div id="tool-list_ppp_active" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_ppp_active</span>
@@ -3371,7 +3373,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_active</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_ppp_active" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_ppp_active</span>
@@ -3384,7 +3386,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_ppp_active</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-disconnect_ppp_session" class="tool">
       <div class="tool-head">
         <span class="verb delete">disconnect</span>
         <span class="tname">disconnect_ppp_session</span>
@@ -3397,7 +3399,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">disconnect_ppp_session</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_ppp_secrets" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_ppp_secrets</span>
@@ -3410,7 +3412,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_secrets</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_ppp_secret" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_ppp_secret</span>
@@ -3423,7 +3425,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_ppp_secret" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_ppp_secret</span>
@@ -3443,7 +3445,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>, <span class="key">password</span>=<span class="str">"..."</span>, <span class="key">service</span>=<span class="str">"sstp"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_ppp_secret" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_ppp_secret</span>
@@ -3464,7 +3466,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>, <span class="key">disabled</span>=<span class="num">true</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_ppp_secret" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_ppp_secret</span>
@@ -3478,7 +3480,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">remove_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_ppp_profiles" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_ppp_profiles</span>
@@ -3488,7 +3490,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_profiles</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-list_vpn_clients" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">list_vpn_clients</span>
@@ -3501,7 +3503,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">list_vpn_clients</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-monitor_vpn_client" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">monitor_vpn_client</span>
@@ -3515,7 +3517,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">monitor_vpn_client</span>(<span class="key">name</span>=<span class="str">"sstp-out1"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-create_vpn_client" class="tool">
       <div class="tool-head">
         <span class="verb create">create</span>
         <span class="tname">create_vpn_client</span>
@@ -3536,7 +3538,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">create_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>, <span class="key">connect_to</span>=<span class="str">"vpn.example.com"</span>, <span class="key">user</span>=<span class="str">"branch"</span>, <span class="key">password</span>=<span class="str">"..."</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_vpn_client" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_vpn_client</span>
@@ -3557,7 +3559,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">update_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>, <span class="key">disabled</span>=<span class="num">true</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-remove_vpn_client" class="tool">
       <div class="tool-head">
         <span class="verb delete">remove</span>
         <span class="tname">remove_vpn_client</span>
@@ -3571,7 +3573,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">remove_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>)</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-get_vpn_server_settings" class="tool">
       <div class="tool-head">
         <span class="verb read">read</span>
         <span class="tname">get_vpn_server_settings</span>
@@ -3585,7 +3587,7 @@
         <div class="ex"><span class="lbl">Example</span><span class="fn">get_vpn_server_settings</span>()</div>
       </div>
     </div>
-    <div class="tool">
+    <div id="tool-update_vpn_server_settings" class="tool">
       <div class="tool-head">
         <span class="verb update">update</span>
         <span class="tname">update_vpn_server_settings</span>

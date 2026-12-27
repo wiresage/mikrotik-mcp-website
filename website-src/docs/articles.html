@@ -162,6 +162,8 @@
   .article-card .by a { color: var(--amber); }
   .article-card p.desc { font-size: 14px; color: var(--ink-dim); line-height: 1.6; margin: 0 0 18px; }
 </style>
+<link rel="stylesheet" href="search.css?v=1" />
+<script defer src="search.js?v=1"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -285,7 +287,7 @@
 
     <div class="article-card">
       <p class="kicker">Medium · Article</p>
-      <h3>Bringing AI-Powered Network Management to Network Engineers</h3>
+      <h3 id="bringing-ai-powered-network-management-to-network-engineers">Bringing AI-Powered Network Management to Network Engineers</h3>
       <p class="by">Author: <a href="https://medium.com/@sir.jeff.nasseri" target="_blank" rel="noopener">@jeff-nasseri</a></p>
       <p class="desc">An introductory guide exploring how AI transforms traditional network management
         workflows, with practical examples using MikroTik MCP.</p>
@@ -294,7 +296,7 @@
 
     <div class="article-card">
       <p class="kicker">Medium · Article</p>
-      <h3>Managing a Whole MikroTik Fleet from One MCP Server</h3>
+      <h3 id="managing-a-whole-mikrotik-fleet-from-one-mcp-server">Managing a Whole MikroTik Fleet from One MCP Server</h3>
       <p class="by">Author: <a href="https://medium.com/@sir.jeff.nasseri" target="_blank" rel="noopener">@jeff-nasseri</a></p>
       <p class="desc">How to manage multiple MikroTik devices from a single MCP server using the
         <a href="reference.html#inventory">inventory</a>: configuring the YAML file, wiring it up
@@ -306,7 +308,7 @@
 
     <div class="article-card" id="presentations">
       <p class="kicker">Bisque Cloud · Presentations</p>
-      <h3>MikroTik MCP presentations</h3>
+      <h3 id="mikrotik-mcp-presentations">MikroTik MCP presentations</h3>
       <p class="by">Published on Bisque Cloud</p>
       <p class="desc">The official MikroTik MCP presentations are short video walkthroughs of new features
         and pull requests. They are hosted on <a href="https://bisque.cloud" target="_blank" rel="noopener">Bisque Cloud</a>,
@@ -334,7 +336,7 @@
     <!-- Example 1 -->
     <div class="ex-card" id="ex1">
       <span class="ex-num">Example 01</span>
-      <h3>Create a Guest Network with VLAN</h3>
+      <h3 id="create-a-guest-network-with-vlan">Create a Guest Network with VLAN</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Create a new VLAN 200 for the guest network on ether1, assign IP 192.168.200.1/24,
         set up DHCP from .10 to .250, and add a masquerade NAT rule for internet access.</p>
@@ -359,7 +361,7 @@
     <!-- Example 2 -->
     <div class="ex-card" id="ex2">
       <span class="ex-num">Example 02</span>
-      <h3>Create IoT Network with VLAN 50</h3>
+      <h3 id="create-iot-network-with-vlan-50">Create IoT Network with VLAN 50</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up an IoT network on VLAN 50 using the bridge interface. Assign IP
         192.168.50.1/24, create DHCP server with range .10 to .200 and 24-hour lease time. Add
@@ -388,7 +390,7 @@
     <!-- Example 3 -->
     <div class="ex-card" id="ex3">
       <span class="ex-num">Example 03</span>
-      <h3>Port Forwarding for Web Server</h3>
+      <h3 id="port-forwarding-for-web-server">Port Forwarding for Web Server</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Configure port forwarding to redirect incoming HTTP (port 80) and HTTPS (port 443)
         traffic from ether1 to my internal web server at 192.168.1.100. Also add firewall rules to
@@ -409,7 +411,7 @@
     <!-- Example 4 -->
     <div class="ex-card" id="ex4">
       <span class="ex-num">Example 04</span>
-      <h3>Basic Firewall Protection</h3>
+      <h3 id="basic-firewall-protection">Basic Firewall Protection</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up basic firewall security rules for my router. Accept established and related
         connections, drop invalid packets, allow ICMP ping, allow SSH access from WAN on port 22,
@@ -437,7 +439,7 @@
     <!-- Example 5 -->
     <div class="ex-card" id="ex5">
       <span class="ex-num">Example 05</span>
-      <h3>VPN Server VLAN Setup</h3>
+      <h3 id="vpn-server-vlan-setup">VPN Server VLAN Setup</h3>
       <p class="scenario"><strong>Scenario:</strong> Create dedicated VLAN 100 for VPN clients.</p>
       <div class="code-header"><span># Manual RouterOS commands</span><button class="copy-btn">Copy</button></div>
       <pre class="code">/interface vlan add name=vlan100-vpn vlan-id=100 interface=bridge comment="VPN Clients"
@@ -451,7 +453,7 @@
     <!-- Example 6 -->
     <div class="ex-card" id="ex6">
       <span class="ex-num">Example 06</span>
-      <h3>Management VLAN</h3>
+      <h3 id="management-vlan">Management VLAN</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up a secure management network on VLAN 10 using the bridge. Assign
         192.168.10.1/24 as the gateway, create DHCP for range .10 to .50 with 4-hour leases, and add
@@ -478,7 +480,7 @@
     <!-- Example 7 -->
     <div class="ex-card" id="ex7">
       <span class="ex-num">Example 07</span>
-      <h3>DNS Configuration with DoH</h3>
+      <h3 id="dns-configuration-with-doh">DNS Configuration with DoH</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Configure the router to use Cloudflare DNS servers (1.1.1.1 and 1.0.0.1) with
         DNS-over-HTTPS enabled for privacy. Set cache size to 4096 KiB, allow remote DNS requests,
@@ -505,7 +507,7 @@
     <!-- Example 8 -->
     <div class="ex-card" id="ex8">
       <span class="ex-num">Example 08</span>
-      <h3>Static Routes for Multiple Subnets</h3>
+      <h3 id="static-routes-for-multiple-subnets">Static Routes for Multiple Subnets</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Add static routes for my network: route traffic to 192.168.20.0/24 via gateway
         192.168.1.254, route 192.168.30.0/24 via 192.168.1.253, route 10.0.0.0/8 via 192.168.1.252
@@ -529,7 +531,7 @@
     <!-- Example 9 -->
     <div class="ex-card" id="ex9">
       <span class="ex-num">Example 09</span>
-      <h3>Rate Limiting for Guest Network</h3>
+      <h3 id="rate-limiting-for-guest-network">Rate Limiting for Guest Network</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Limit bandwidth for my guest network (192.168.200.0/24) to prevent abuse. Set
         maximum download speed to 10 Mbps and upload speed to 5 Mbps using queue rules, and ensure
@@ -552,7 +554,7 @@
     <!-- Example 10 -->
     <div class="ex-card" id="ex10">
       <span class="ex-num">Example 10</span>
-      <h3>Block Specific Websites</h3>
+      <h3 id="block-specific-websites">Block Specific Websites</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Block access to social media websites including facebook.com, twitter.com, and
         instagram.com. Create an address list called "blocked-sites" and add a firewall rule to
@@ -578,7 +580,7 @@
     <!-- Example 11 -->
     <div class="ex-card" id="ex11">
       <span class="ex-num">Example 11</span>
-      <h3>Wireless Access Point Configuration</h3>
+      <h3 id="wireless-access-point-configuration">Wireless Access Point Configuration</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Configure wlan1 as an access point with SSID "MyNetwork" using WPA2-PSK security.
         Set the password to "YourStrongPassword123", use 2.4GHz band with b/g/n support, set channel
@@ -605,7 +607,7 @@
     <!-- Example 12 -->
     <div class="ex-card" id="ex12">
       <span class="ex-num">Example 12</span>
-      <h3>DHCP Reservation by MAC Address</h3>
+      <h3 id="dhcp-reservation-by-mac-address">DHCP Reservation by MAC Address</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Reserve specific IP addresses for my devices: assign 192.168.1.50 to office
         printer with MAC AA:BB:CC:DD:EE:01, assign 192.168.1.51 to NAS server with MAC
@@ -632,7 +634,7 @@
     <!-- Example 13 -->
     <div class="ex-card" id="ex13">
       <span class="ex-num">Example 13</span>
-      <h3>Separate VLANs for Departments</h3>
+      <h3 id="separate-vlans-for-departments">Separate VLANs for Departments</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Create isolated networks for three departments on the bridge interface: HR
         department on VLAN 110 with subnet 192.168.110.0/24 and DHCP pool .10-.100, Finance
@@ -671,7 +673,7 @@
     <!-- Example 14 -->
     <div class="ex-card" id="ex14">
       <span class="ex-num">Example 14</span>
-      <h3>Time-Based Access Control</h3>
+      <h3 id="time-based-access-control">Time-Based Access Control</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up time-based access control for the guest network (192.168.200.0/24). Create
         schedulers to enable guest network access at 8:00 AM and disable it at 6:00 PM daily. Add a
@@ -695,7 +697,7 @@
     <!-- Example 15 -->
     <div class="ex-card" id="ex15">
       <span class="ex-num">Example 15</span>
-      <h3>Backup Multiple VLANs to Single Gateway</h3>
+      <h3 id="backup-multiple-vlans-to-single-gateway">Backup Multiple VLANs to Single Gateway</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Configure failover routing with primary gateway at 192.168.1.1 (distance 1) and
         backup gateway at 192.168.1.2 (distance 2). Set up NAT masquerade for three networks through
@@ -721,7 +723,7 @@
     <!-- Example 16 -->
     <div class="ex-card" id="ex16">
       <span class="ex-num">Example 16</span>
-      <h3>Layer 7 Protocol Filtering</h3>
+      <h3 id="layer-7-protocol-filtering">Layer 7 Protocol Filtering</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Block BitTorrent traffic and limit YouTube streaming using Layer 7 filtering.
         Create a layer7 protocol matcher for BitTorrent using the pattern for detecting torrent
@@ -745,7 +747,7 @@
     <!-- Example 17 -->
     <div class="ex-card" id="ex17">
       <span class="ex-num">Example 17</span>
-      <h3>Dual WAN Load Balancing</h3>
+      <h3 id="dual-wan-load-balancing">Dual WAN Load Balancing</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up load balancing between two WAN connections. WAN1 is on ether1 with IP
         192.168.1.2/24 and gateway 192.168.1.1, WAN2 is on ether2 with IP 192.168.2.2/24 and gateway
@@ -774,7 +776,7 @@
     <!-- Example 18 -->
     <div class="ex-card" id="ex18">
       <span class="ex-num">Example 18</span>
-      <h3>User Management and Groups</h3>
+      <h3 id="user-management-and-groups">User Management and Groups</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Create a user management structure with different access levels. Create a
         "monitoring" group with read-only access to SSH, web, and winbox. Create a "network-admin"
@@ -801,7 +803,7 @@
     <!-- Example 19 -->
     <div class="ex-card" id="ex19">
       <span class="ex-num">Example 19</span>
-      <h3>SNMP Monitoring Setup</h3>
+      <h3 id="snmp-monitoring-setup">SNMP Monitoring Setup</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Enable SNMP v2 for network monitoring tools. Set contact to "admin@company.com"
         and location to "Server Room", use trap version 2. Configure the default "public" community
@@ -827,7 +829,7 @@
     <!-- Example 20 -->
     <div class="ex-card" id="ex20">
       <span class="ex-num">Example 20</span>
-      <h3>Complete Backup and Restore Strategy</h3>
+      <h3 id="complete-backup-and-restore-strategy">Complete Backup and Restore Strategy</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Set up an automated backup system for my router. Create manual backup named
         "daily-backup", export configuration to "daily-config" file. Schedule automatic backups to
@@ -885,7 +887,7 @@
     <!-- Example 21 -->
     <div class="ex-card" id="ex21">
       <span class="ex-num">Example 21</span>
-      <h3>Discover and Audit the Fleet</h3>
+      <h3 id="discover-and-audit-the-fleet">Discover and Audit the Fleet</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Which MikroTik devices do you manage? For each one, show me its identity,
         RouterOS version, and which interfaces are actually running.</p>
@@ -912,7 +914,7 @@
     <!-- Example 22 -->
     <div class="ex-card" id="ex22">
       <span class="ex-num">Example 22</span>
-      <h3>Roll Out a VLAN Across Tagged Devices</h3>
+      <h3 id="roll-out-a-vlan-across-tagged-devices">Roll Out a VLAN Across Tagged Devices</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">On every device tagged "office", create VLAN 40 on ether2 named vlan40-voip with
         IP 10.40.0.1/24. Verify each device afterwards and tell me if any of them failed.</p>
@@ -934,7 +936,7 @@
     <!-- Example 23 -->
     <div class="ex-card" id="ex23">
       <span class="ex-num">Example 23</span>
-      <h3>Compare Configuration Between Two Devices</h3>
+      <h3 id="compare-configuration-between-two-devices">Compare Configuration Between Two Devices</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Compare the firewall filter rules on office-core and branch-berlin. Summarize
         what exists on one but not the other, and flag anything on branch-berlin that allows traffic
@@ -960,7 +962,7 @@
     <!-- Example 24 -->
     <div class="ex-card" id="ex24">
       <span class="ex-num">Example 24</span>
-      <h3>Risky Change on One Device, Guarded by Safe Mode</h3>
+      <h3 id="risky-change-on-one-device-guarded-by-safe-mode">Risky Change on One Device, Guarded by Safe Mode</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">I need to tighten the firewall on branch-berlin, but I'm remote and can't afford
         to lock myself out. Enable safe mode on it first, add a forward-chain drop rule for
@@ -986,7 +988,7 @@
     <!-- Example 25 -->
     <div class="ex-card" id="ex25">
       <span class="ex-num">Example 25</span>
-      <h3>Fleet-Wide DNS Record with Per-Device Verification</h3>
+      <h3 id="fleet-wide-dns-record-with-per-device-verification">Fleet-Wide DNS Record with Per-Device Verification</h3>
       <span class="label">Prompt to AI</span>
       <p class="ask">Add a static DNS record printer.lan pointing to 192.168.88.50 on all devices.
         Then query each device to prove the record resolves everywhere.</p>

@@ -154,6 +154,8 @@
   }
   .wf-card > h3 { scroll-margin-top: 90px; }
 </style>
+<link rel="stylesheet" href="search.css?v=1" />
+<script defer src="search.js?v=1"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -580,7 +582,7 @@
       <a href="reference.html#safe-mode">safe mode</a> means a lost connection rolls every change back automatically.</p>
 
     <div class="wf-card">
-      <h3>Setting up a new network segment</h3>
+      <h3 id="setting-up-a-new-network-segment">Setting up a new network segment</h3>
       <p>A self-contained guest VLAN (<code>vlan200</code>) with its own subnet, DHCP, and
         masqueraded internet access.</p>
       <div class="code-header"><span># VLAN → addressing → DHCP → NAT</span><button class="copy-btn">Copy</button></div>
@@ -610,7 +612,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>Port forwarding setup</h3>
+      <h3 id="port-forwarding-setup">Port forwarding setup</h3>
       <p>Expose internal services by mapping public ports on <code>203.0.113.1</code> to a host at
         <code>192.168.100.10</code> with <span class="ex-sub" style="display:inline;margin:0">dst-nat</span> rules.</p>
       <div class="code-header"><span># HTTP, HTTPS, and a remapped SSH port</span><button class="copy-btn">Copy</button></div>
@@ -628,7 +630,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>Backup and restore process</h3>
+      <h3 id="backup-and-restore-process">Backup and restore process</h3>
       <p>Capture a binary backup plus human-readable exports you can diff and store in version
         control. Section exports let you snapshot just the firewall or NAT tables.</p>
       <div class="code-header"><span># backup → full export → per-section exports</span><button class="copy-btn">Copy</button></div>
@@ -657,7 +659,7 @@
     <p>Four RouterOS 7 recipes (<code>/interface wifi</code>, where the radios are <code>wifi1</code> and <code>wifi2</code>) and one for a legacy point-to-point link. Run <code>check_wireless_support</code> first to see which wireless menu the device has.</p>
 
     <div class="wf-card">
-      <h3>Home network on the built-in radio</h3>
+      <h3 id="home-network-on-the-built-in-radio">Home network on the built-in radio</h3>
       <div class="code-header"><span># SSID, passphrase, enable</span><button class="copy-btn">Copy</button></div>
       <pre class="code"><span class="c"># 1. Name the network on the radio</span>
 <span class="p">$</span> uvx mcp-cli cmd <span class="k">--server</span> <span class="s">mikrotik</span> <span class="k">--tool</span> <span class="s">update_wireless_interface</span> <span class="k">--tool-args</span> <span class="s">'{"name": "wifi1", "ssid": "HomeNetwork", "comment": "Main home network"}'</span>
@@ -671,7 +673,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>Guest network as a virtual AP</h3>
+      <h3 id="guest-network-as-a-virtual-ap">Guest network as a virtual AP</h3>
       <div class="code-header"><span># own SSID and passphrase on the same radio</span><button class="copy-btn">Copy</button></div>
       <pre class="code"><span class="c"># 1. A security profile for the guests</span>
 <span class="p">$</span> uvx mcp-cli cmd <span class="k">--server</span> <span class="s">mikrotik</span> <span class="k">--tool</span> <span class="s">create_wireless_security_profile</span> \
@@ -683,7 +685,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>Dual-band (2.4GHz + 5GHz)</h3>
+      <h3 id="dual-band-2-4ghz-5ghz">Dual-band (2.4GHz + 5GHz)</h3>
       <div class="code-header"><span># one SSID and one security profile on both radios</span><button class="copy-btn">Copy</button></div>
       <pre class="code"><span class="c"># 1. One security profile</span>
 <span class="p">$</span> uvx mcp-cli cmd <span class="k">--server</span> <span class="s">mikrotik</span> <span class="k">--tool</span> <span class="s">create_wireless_security_profile</span> \
@@ -699,7 +701,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>CAPsMAN: one controller, many access points</h3>
+      <h3 id="capsman-one-controller-many-access-points">CAPsMAN: one controller, many access points</h3>
       <p>RouterOS 7.13 and later. A radio takes its settings from the controller only when its <code>configuration_manager</code> says so. See <a href="reference.html#capsman">CAPsMAN</a> for every parameter.</p>
       <div class="code-header"><span># controller, then each access point</span><button class="copy-btn">Copy</button></div>
       <pre class="code"><span class="c"># On the controller: security, configuration profile, provisioning rule, CAPsMAN on</span>
@@ -722,7 +724,7 @@
     </div>
 
     <div class="wf-card">
-      <h3>Point-to-point link (legacy wireless)</h3>
+      <h3 id="point-to-point-link-legacy-wireless">Point-to-point link (legacy wireless)</h3>
       <p>On the legacy menu the passphrase lives in a security profile that these tools cannot create, so both ends name an existing profile (<code>p2p</code> here).</p>
       <div class="code-header"><span># station + AP on 5180 MHz, /interface wireless</span><button class="copy-btn">Copy</button></div>
       <pre class="code"><span class="c"># Device A: station end</span>
