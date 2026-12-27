@@ -125,10 +125,10 @@ PAGES = [
     {
         "file": "index.html",
         "path": "/",
-        "title": "MikroTik MCP: manage RouterOS with AI in plain English",
+        "title": "MikroTik MCP server: manage RouterOS with AI agents",
         "description": (
-            "Open-source MikroTik MCP server: Claude and other AI agents manage RouterOS in "
-            "plain English, no Winbox clicking. Plus routeros-lsp and routeros-skills."
+            "Open-source MikroTik MCP server: AI agents manage RouterOS in plain English. "
+            "With routeros-lsp, a RouterOS language server, and MikroTik agent skills."
         ),
         "crumbs": [],
         "about": ["mcp", "lsp", "skills"],
@@ -213,10 +213,10 @@ PAGES = [
     {
         "file": "docs/lsp.html",
         "path": "/docs/lsp.html",
-        "title": "routeros-lsp: a language server for RouterOS scripts",
+        "title": "routeros-lsp: RouterOS language server and script linter",
         "description": (
-            "routeros-lsp checks RouterOS .rsc scripts for syntax, command and variable "
-            "errors in your editor, Claude Code or CI, with completion and hover."
+            "Lint MikroTik RouterOS .rsc scripts: syntax, command and variable errors, "
+            "completion and hover in any LSP editor, Claude Code or CI."
         ),
         "crumbs": [HOME, DOCS, ("Language server", None)],
         "about": ["lsp"],

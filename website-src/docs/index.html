@@ -387,6 +387,10 @@
         <tr><td><code class="mono">MIKROTIK_READ_ONLY</code></td><td><code>true</code> exposes only tools that don't modify RouterOS or its file store</td><td><code class="mono">false</code></td></tr>
         <tr><td><code class="mono">MIKROTIK_SENSITIVE_HIDING</code></td><td><code>true</code> redacts recognized credentials and private key material</td><td><code class="mono">false</code></td></tr>
         <tr><td><code class="mono">MIKROTIK_COMMAND_TIMEOUT</code></td><td>Seconds a command may wait for the device before the call fails</td><td><code class="mono">180</code></td></tr>
+        <tr><td><code class="mono">MIKROTIK_CONNECTION_REUSE</code></td><td>Keep SSH connections open and reuse them, see <a href="#connection-reuse">Connection reuse</a></td><td><code class="mono">false</code></td></tr>
+        <tr><td><code class="mono">MIKROTIK_POOL_SIZE</code></td><td>Connections kept per device when reuse is on, 1 to 8</td><td><code class="mono">1</code></td></tr>
+        <tr><td><code class="mono">MIKROTIK_IDLE_TIMEOUT</code></td><td>Seconds an unused pooled connection is kept; <code>0</code> disables the limit</td><td><code class="mono">300</code></td></tr>
+        <tr><td><code class="mono">MIKROTIK_KEEPALIVE</code></td><td>SSH keepalive interval for pooled connections; <code>0</code> disables it</td><td><code class="mono">30</code></td></tr>
         <tr><td><code class="mono">MIKROTIK_INVENTORY</code></td><td>Multiple devices, written inline in YAML (or its JSON subset). Takes precedence over <code>MIKROTIK_INVENTORY_FILE</code> and the flat single-device settings above — see <a href="reference.html#inventory">Inventory</a>.</td><td><em style="color:var(--ink-mute)">(empty)</em></td></tr>
         <tr><td><code class="mono">MIKROTIK_INVENTORY_FILE</code></td><td>Path <strong>inside the container</strong> to a YAML inventory file — mount it as a volume</td><td><em style="color:var(--ink-mute)">(empty)</em></td></tr>
         <tr><td><code class="mono">MIKROTIK_MCP__TRANSPORT</code></td><td>Transport — <code>stdio</code> · <code>sse</code> · <code>streamable-http</code></td><td><code class="mono">stdio</code></td></tr>
@@ -524,6 +528,62 @@
       </div>
     </div>
 
+    <h3 id="connection-reuse">Connection reuse (SSH connection pool)</h3>
+    <p>By default the server opens a new SSH connection for every command and closes it afterwards. Callers stay fully
+      isolated, but the router logs a login and a logout each time, and one tool call often runs two commands (the change,
+      then a read to confirm it), which can push older entries out of the router's log. Connection reuse keeps the
+      connection open and runs the next commands on it. It is <strong>off by default</strong>. In a 10-call WireGuard setup
+      on RouterOS 7.25.3 the router logged 15 logins without it and 1 with it.</p>
+    <div class="code-header"><span># turn it on</span><button class="copy-btn">Copy</button></div>
+    <pre class="code"><span class="p">$</span> uvx mcp-server-mikrotik <span class="k">--host</span> <span class="s">192.168.88.1</span> <span class="k">--username</span> <span class="s">admin</span> <span class="k">--password</span> <span class="s">your_password</span> <span class="k">--connection-reuse</span></pre>
+    <div class="code-header"><span># or in an MCP client configuration</span><button class="copy-btn">Copy</button></div>
+    <pre class="code">{
+  "mcpServers": {
+    "mikrotik": {
+      "command": "uvx",
+      "args": ["mcp-server-mikrotik"],
+      "env": {
+        "MIKROTIK_HOST": "192.168.88.1",
+        "MIKROTIK_USERNAME": "admin",
+        "MIKROTIK_PASSWORD": "your_password",
+        "MIKROTIK_CONNECTION_REUSE": "true"
+      }
+    }
+  }
+}</pre>
+    <table class="table">
+      <thead><tr><th>Flag</th><th>Environment variable</th><th>Meaning</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code class="mono">--connection-reuse</code></td><td><code class="mono">MIKROTIK_CONNECTION_REUSE</code></td><td>Reuse SSH connections</td><td><code class="mono">false</code></td></tr>
+        <tr><td><code class="mono">--pool-size</code></td><td><code class="mono">MIKROTIK_POOL_SIZE</code></td><td>Most connections kept per device, 1 to 8</td><td><code class="mono">1</code></td></tr>
+        <tr><td><code class="mono">--idle-timeout</code></td><td><code class="mono">MIKROTIK_IDLE_TIMEOUT</code></td><td>Seconds an unused connection is kept; <code>0</code> disables this limit</td><td><code class="mono">300</code></td></tr>
+        <tr><td><code class="mono">--keepalive</code></td><td><code class="mono">MIKROTIK_KEEPALIVE</code></td><td>Seconds between SSH keepalive packets; <code>0</code> disables them</td><td><code class="mono">30</code></td></tr>
+      </tbody>
+    </table>
+    <div class="code-header"><span># how it works</span><button class="copy-btn">Copy</button></div>
+    <pre class="code">reuse off:   every command:  log in → run → log out
+
+reuse on:    first command   log in → run
+             next commands            run      same connection, a new channel each
+             later                    log out  after it has been idle, or is 5 minutes old</pre>
+    <ul>
+      <li>A connection is opened only when a command needs one. <code>--pool-size</code> is a maximum, not a number opened at start.</li>
+      <li>A connection is lent to <strong>one command at a time</strong>. With the default size of 1, parallel commands for the same device take turns; with a larger size they run side by side.</li>
+      <li>Every device has its own pool. Commands that ask for a wider console (some diagnostics) use a different SSH login, so a connection of their own.</li>
+      <li><a href="reference.html#safe-mode">Safe mode</a> already holds its own session and is not affected. A command cancelled while it waits for a connection is not sent.</li>
+      <li>A connection is closed after <code>--idle-timeout</code> seconds without use, and replaced once it is <strong>5 minutes old</strong>, even if busy. RouterOS does not end an open session when you disable a user or lower its group, so this bounds how long the old rights last. To cut access at once, also run <code>/user active request-logout</code> or restart the server.</li>
+      <li>Before a connection is reused the server opens the channel for the command. If the router does not answer within 5 seconds (reboot, power cycle, expired NAT entry), the server logs in again. Nothing has been sent yet, so no command runs twice.</li>
+      <li>A command that was already sent is never replayed. If the link dies while it runs, the call ends as it would without reuse, at the latest after <code>--command-timeout</code>.</li>
+    </ul>
+    <div class="callout tip">
+      <span class="icon">BEFORE</span>
+      <div>
+        A long command (an export, <code>torch</code>, a large download) holds its connection until it ends: raise <code>--pool-size</code>
+        if it runs alongside ordinary reads. If a device is unreachable, the waiting calls fail one after another instead of all at once.
+        Clients of one HTTP server share the pool.
+      </div>
+    </div>
+
     <h3 id="allowed-ips">Restricting client IP addresses</h3>
     <p><code>MIKROTIK_MCP__ALLOWED_IPS</code> limits <strong>all</strong> HTTP endpoints — <code>/mcp</code>,
       <code>/sse</code>, <code>/messages/</code>, and <code>/health</code> — to specific IPv4 or IPv6
@@ -648,6 +708,10 @@
         <tr><td><code class="mono">--read-only</code></td><td>Expose only tools that don't modify RouterOS or its file store</td><td><code class="mono">false</code></td></tr>
         <tr><td><code class="mono">--sensitive-hiding</code></td><td>Redact credentials and private key material from client-visible output</td><td><code class="mono">false</code></td></tr>
         <tr><td><code class="mono">--command-timeout</code></td><td>Seconds a command may wait for the device before the call fails (<code>MIKROTIK_COMMAND_TIMEOUT</code>)</td><td><code class="mono">180</code></td></tr>
+        <tr><td><code class="mono">--connection-reuse</code></td><td>Reuse SSH connections instead of opening one per command (<a href="#connection-reuse">details</a>)</td><td><code class="mono">false</code></td></tr>
+        <tr><td><code class="mono">--pool-size</code></td><td>Connections kept per device when reuse is on, 1 to 8</td><td><code class="mono">1</code></td></tr>
+        <tr><td><code class="mono">--idle-timeout</code></td><td>Seconds an unused pooled connection is kept; <code>0</code> disables the limit</td><td><code class="mono">300</code></td></tr>
+        <tr><td><code class="mono">--keepalive</code></td><td>SSH keepalive interval for pooled connections; <code>0</code> disables it</td><td><code class="mono">30</code></td></tr>
         <tr><td><code class="mono">--mcp.allowed-hosts</code></td><td>Comma-separated <code>Host</code> header allowlist for the HTTP transports</td><td><em style="color:var(--ink-mute)">(empty)</em></td></tr>
         <tr><td><code class="mono">--mcp.allowed-origins</code></td><td>Comma-separated <code>Origin</code> header allowlist for the HTTP transports</td><td><em style="color:var(--ink-mute)">(empty)</em></td></tr>
         <tr><td><code class="mono">--mcp.allowed-ips</code></td><td>Comma-separated client IPs / CIDR networks allowed to use the HTTP transports</td><td><em style="color:var(--ink-mute)">(empty)</em></td></tr>
@@ -704,19 +768,19 @@
 
     <!-- CONTEXT -->
     <h2 id="context">Context length optimization</h2>
-    <p>MikroTik MCP ships <strong>253 tools</strong>. The <code>tools/list</code> answer a client receives is about
-      <strong>230 KB</strong> of JSON, which is roughly <strong>57,000 tokens</strong> (an estimate at four characters per
+    <p>MikroTik MCP ships <strong>306 tools</strong>. The <code>tools/list</code> answer a client receives is about
+      <strong>253 KB</strong> of JSON, which is roughly <strong>63,000 tokens</strong> (an estimate at four characters per
       token; tokenizers differ). That is more than the entire context window of many local LLMs (LM Studio, Ollama,
       and similar).</p>
 
     <p>Two things keep it smaller: every tool carries a short <code>title</code> annotation (per the MCP tool-annotations
-      spec), and descriptions stay at a sentence or two (155 characters on average). For anything beyond that,
+      spec), and descriptions stay at a sentence or two (153 characters on average). For anything beyond that,
       <code>--read-only</code> is the lever.</p>
 
     <h3 id="context-readonly">Local LLMs with small context windows</h3>
     <p>Start the server with <code>--read-only</code> (or <code>MIKROTIK_READ_ONLY=true</code>). It exposes only the
-      <strong>114 tools</strong> that change nothing on the router, and their <code>tools/list</code> answer is about 91 KB,
-      roughly <strong>23,000 tokens</strong>, against about 57,000 for all 253 tools. See the <a href="#cli">CLI options</a>.</p>
+      <strong>140 tools</strong> that change nothing on the router, and their <code>tools/list</code> answer is about 97 KB,
+      roughly <strong>24,000 tokens</strong>, against about 63,000 for all 306 tools. See the <a href="#cli">CLI options</a>.</p>
 
     <div class="callout tip">
       <span class="icon">NOTE</span>
@@ -779,6 +843,7 @@
       <li><a href="#compose">— Docker Compose</a></li>
       <li><a href="#inventory-docker">— Multiple devices</a></li>
       <li><a href="#hardening">— Read-only / redaction</a></li>
+      <li><a href="#connection-reuse">— Connection reuse</a></li>
       <li><a href="#allowed-ips">— Client IP allowlist</a></li>
       <li><a href="#reverse-proxy">— Reverse proxy</a></li>
       <li><a href="#manual">Manual install</a></li>
