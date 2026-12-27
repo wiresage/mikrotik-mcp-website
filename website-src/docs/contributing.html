@@ -248,7 +248,8 @@
 ├── app.py          <span class="c"># MCPServer instance, ToolAnnotation constants, one import per area</span>
 ├── config.py       <span class="c"># Configuration (pydantic-settings, CLI args, env vars)</span>
 ├── configured_mcp_server.py  <span class="c"># Read-only filtering, sensitive hiding, IP allowlist</span>
-├── connector.py    <span class="c"># Runs one command over a fresh SSH connection</span>
+├── connection_pool.py  <span class="c"># Opt-in SSH connection reuse (MIKROTIK_CONNECTION_REUSE)</span>
+├── connector.py    <span class="c"># Runs one command over SSH (fresh per call, or pooled with reuse on)</span>
 ├── http_security.py  <span class="c"># IP allowlist for the HTTP transports</span>
 ├── inventory.py    <span class="c"># Multi-device inventory</span>
 ├── mikrotik_ssh_client.py  <span class="c"># Low-level SSH client</span>
@@ -273,15 +274,15 @@ docs/reference/     <span class="c"># Reference pages, one folder per feature ar
         <tr><td style="white-space:nowrap"><code>devices</code></td><td>The managed devices themselves: the inventory and the safe-mode session</td><td><code style="white-space:nowrap">inventory</code>, <code style="white-space:nowrap">safe_mode</code></td></tr>
         <tr><td style="white-space:nowrap"><code>dhcp</code></td><td>/ip dhcp-server and /ipv6 dhcp-server</td><td><code style="white-space:nowrap">dhcp</code></td></tr>
         <tr><td style="white-space:nowrap"><code>dns</code></td><td>/ip dns</td><td><code style="white-space:nowrap">dns</code></td></tr>
-        <tr><td style="white-space:nowrap"><code>firewall</code></td><td>/ip firewall and /ipv6 firewall, IPv4 and IPv6 side by side</td><td><code style="white-space:nowrap">filter</code>, <code style="white-space:nowrap">ipv6_filter</code>, <code style="white-space:nowrap">nat</code>, <code style="white-space:nowrap">raw</code>, <code style="white-space:nowrap">ipv6_raw</code>, <code style="white-space:nowrap">address_list</code></td></tr>
+        <tr><td style="white-space:nowrap"><code>firewall</code></td><td>/ip firewall and /ipv6 firewall, IPv4 and IPv6 side by side</td><td><code style="white-space:nowrap">filter</code>, <code style="white-space:nowrap">ipv6_filter</code>, <code style="white-space:nowrap">nat</code>, <code style="white-space:nowrap">raw</code>, <code style="white-space:nowrap">ipv6_raw</code>, <code style="white-space:nowrap">connection</code>, <code style="white-space:nowrap">address_list</code></td></tr>
         <tr><td style="white-space:nowrap"><code>interfaces</code></td><td>/interface, any type</td><td><code style="white-space:nowrap">generic</code>, <code style="white-space:nowrap">vlan</code>, <code style="white-space:nowrap">bridge</code>, <code style="white-space:nowrap">wireguard</code>, <code style="white-space:nowrap">wireless</code>, <code style="white-space:nowrap">poe</code></td></tr>
         <tr><td style="white-space:nowrap"><code>ip</code></td><td>/ip and /ipv6 menus that have no area of their own</td><td><code style="white-space:nowrap">address</code>, <code style="white-space:nowrap">ipv6_address</code>, <code style="white-space:nowrap">pool</code>, <code style="white-space:nowrap">neighbors</code>, <code style="white-space:nowrap">services</code></td></tr>
         <tr><td style="white-space:nowrap"><code>monitoring</code></td><td>Ways to observe a device: logs, Netwatch and the diagnostic tools (ping, traceroute, torch, packet capture, CPU profile)</td><td><code style="white-space:nowrap">logs</code>, <code style="white-space:nowrap">netwatch</code>, <code style="white-space:nowrap">diagnostics</code></td></tr>
         <tr><td style="white-space:nowrap"><code>queue</code></td><td>/queue</td><td><code style="white-space:nowrap">queue</code></td></tr>
         <tr><td style="white-space:nowrap"><code>routing</code></td><td>Routes and routing tables</td><td><code style="white-space:nowrap">routes</code></td></tr>
-        <tr><td style="white-space:nowrap"><code>system</code></td><td>/system: resource information, scheduler and scripts, backups and files</td><td><code style="white-space:nowrap">info</code>, <code style="white-space:nowrap">scheduler</code>, <code style="white-space:nowrap">backup</code></td></tr>
+        <tr><td style="white-space:nowrap"><code>system</code></td><td>/system: resource information, scheduler and scripts, backups and files</td><td><code style="white-space:nowrap">info</code>, <code style="white-space:nowrap">scheduler</code>, <code style="white-space:nowrap">backup</code>, <code style="white-space:nowrap">certificates</code>, <code style="white-space:nowrap">ntp</code></td></tr>
         <tr><td style="white-space:nowrap"><code>users</code></td><td>/user</td><td><code style="white-space:nowrap">users</code></td></tr>
-        <tr><td style="white-space:nowrap"><code>vpn</code></td><td>VPN protocols other than WireGuard (an /interface type, so it lives in interfaces)</td><td><code style="white-space:nowrap">ipsec</code></td></tr>
+        <tr><td style="white-space:nowrap"><code>vpn</code></td><td>VPN protocols other than WireGuard (an /interface type, so it lives in interfaces), and the PPP accounts they use</td><td><code style="white-space:nowrap">ipsec</code>, <code style="white-space:nowrap">ppp</code></td></tr>
       </tbody>
     </table>
     <p>The rules:</p>

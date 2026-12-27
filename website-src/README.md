@@ -24,14 +24,14 @@ JavaScript. There is no build step, framework, or bundler.
 ├── docs/
 │   ├── index.html          # Getting started — installation & testing
 │   ├── configure.html      # Integrations — Claude Desktop, Claude Code, MCP Inspector, MCPO
-│   ├── reference.html      # API reference — all 31 tool categories
+│   ├── reference.html      # API reference — all 35 tool categories
 │   ├── api-coverage.html   # API coverage — short page linking the GitHub checklist and the official RouterOS manual
 │   ├── examples.html       # Examples — mcp-cli calls, workflows, natural language
 │   ├── articles.html       # Articles & tutorials — 25 scenarios, Medium write-ups
 │   ├── contributing.html   # Contributing guide
 │   ├── lsp.html            # Language server (routeros-lsp) — install, editors, CLI, configuration
 │   ├── lsp-rules.html      # routeros-lsp diagnostic rules — all 36, filterable
-│   ├── skills.html         # Agent skills (routeros-skills) — 34 skills by area, with repo and skills.sh links
+│   ├── skills.html         # Agent skills (routeros-skills) — 35 skills by area, with repo and skills.sh links
 │   └── media/              # Landing-page demo assets (skills replay GIF + reduced-motion poster)
 ├── Dockerfile              # nginx image that serves this directory
 ├── docker-compose.yml      # One-command local container

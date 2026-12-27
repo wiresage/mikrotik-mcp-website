@@ -364,7 +364,7 @@
     </div>
     <h1 class="doc-title">API reference</h1>
     <p class="doc-lede">
-      Every tool the server exposes, grouped into <strong>31 categories</strong> in <strong>12 feature areas</strong> (253 tools total). Each
+      Every tool the server exposes, grouped into <strong>35 categories</strong> in <strong>12 feature areas</strong> (306 tools total). Each
       entry shows the name, what it does, its parameters (required vs optional), and a canonical example.
       Wondering which RouterOS commands are not covered yet? See the <a href="api-coverage.html">API coverage</a>.
     </p>
@@ -412,52 +412,56 @@
       <a href="#nat"><span class="ci-num">07</span><span class="ci-name">NAT</span><span class="ci-count">8 tools</span></a>
       <a href="#firewall-raw"><span class="ci-num">08</span><span class="ci-name">Firewall Raw</span><span class="ci-count">16 tools</span></a>
       <a href="#address-list"><span class="ci-num">09</span><span class="ci-name">Address Lists</span><span class="ci-count">7 tools</span></a>
+      <a href="#connection-tracking"><span class="ci-num">10</span><span class="ci-name">Connection Tracking</span><span class="ci-count">5 tools</span></a>
     </div>
     <div class="cat-area" id="area-interfaces"><span>Interfaces</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/interfaces" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/interfaces" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#interfaces"><span class="ci-num">10</span><span class="ci-name">Interfaces</span><span class="ci-count">4 tools</span></a>
-      <a href="#vlan"><span class="ci-num">11</span><span class="ci-name">VLAN</span><span class="ci-count">5 tools</span></a>
-      <a href="#bridge"><span class="ci-num">12</span><span class="ci-name">Bridge</span><span class="ci-count">6 tools</span></a>
-      <a href="#wireguard"><span class="ci-num">13</span><span class="ci-name">WireGuard</span><span class="ci-count">15 tools</span></a>
-      <a href="#wireless"><span class="ci-num">14</span><span class="ci-name">Wireless</span><span class="ci-count">21 tools</span></a>
-      <a href="#capsman"><span class="ci-num">15</span><span class="ci-name">CAPsMAN</span><span class="ci-count">12 tools</span></a>
-      <a href="#poe"><span class="ci-num">16</span><span class="ci-name">PoE</span><span class="ci-count">3 tools</span></a>
+      <a href="#interfaces"><span class="ci-num">11</span><span class="ci-name">Interfaces</span><span class="ci-count">6 tools</span></a>
+      <a href="#vlan"><span class="ci-num">12</span><span class="ci-name">VLAN</span><span class="ci-count">5 tools</span></a>
+      <a href="#bridge"><span class="ci-num">13</span><span class="ci-name">Bridge</span><span class="ci-count">8 tools</span></a>
+      <a href="#wireguard"><span class="ci-num">14</span><span class="ci-name">WireGuard</span><span class="ci-count">15 tools</span></a>
+      <a href="#wireless"><span class="ci-num">15</span><span class="ci-name">Wireless</span><span class="ci-count">21 tools</span></a>
+      <a href="#capsman"><span class="ci-num">16</span><span class="ci-name">CAPsMAN</span><span class="ci-count">12 tools</span></a>
+      <a href="#poe"><span class="ci-num">17</span><span class="ci-name">PoE</span><span class="ci-count">3 tools</span></a>
     </div>
     <div class="cat-area" id="area-ip"><span>IP</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/ip" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/ip" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#ip-address"><span class="ci-num">17</span><span class="ci-name">IP Address</span><span class="ci-count">4 tools</span></a>
-      <a href="#ipv6-address"><span class="ci-num">18</span><span class="ci-name">IPv6 Address</span><span class="ci-count">4 tools</span></a>
-      <a href="#ip-pool"><span class="ci-num">19</span><span class="ci-name">IP Pool</span><span class="ci-count">7 tools</span></a>
-      <a href="#neighbors"><span class="ci-num">20</span><span class="ci-name">Neighbors</span><span class="ci-count">2 tools</span></a>
-      <a href="#ip-services"><span class="ci-num">21</span><span class="ci-name">IP Services</span><span class="ci-count">1 tool</span></a>
+      <a href="#ip-address"><span class="ci-num">18</span><span class="ci-name">IP Address</span><span class="ci-count">4 tools</span></a>
+      <a href="#ipv6-address"><span class="ci-num">19</span><span class="ci-name">IPv6 Address</span><span class="ci-count">4 tools</span></a>
+      <a href="#ip-pool"><span class="ci-num">20</span><span class="ci-name">IP Pool</span><span class="ci-count">7 tools</span></a>
+      <a href="#neighbors"><span class="ci-num">21</span><span class="ci-name">Neighbors</span><span class="ci-count">6 tools</span></a>
+      <a href="#ip-services"><span class="ci-num">22</span><span class="ci-name">IP Services</span><span class="ci-count">1 tool</span></a>
     </div>
     <div class="cat-area" id="area-monitoring"><span>Monitoring</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/monitoring" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/monitoring" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#logs"><span class="ci-num">22</span><span class="ci-name">Logs</span><span class="ci-count">10 tools</span></a>
-      <a href="#netwatch"><span class="ci-num">23</span><span class="ci-name">Netwatch</span><span class="ci-count">1 tool</span></a>
-      <a href="#diagnostics"><span class="ci-num">24</span><span class="ci-name">Diagnostics</span><span class="ci-count">5 tools</span></a>
+      <a href="#logs"><span class="ci-num">23</span><span class="ci-name">Logs</span><span class="ci-count">10 tools</span></a>
+      <a href="#netwatch"><span class="ci-num">24</span><span class="ci-name">Netwatch</span><span class="ci-count">1 tool</span></a>
+      <a href="#diagnostics"><span class="ci-num">25</span><span class="ci-name">Diagnostics</span><span class="ci-count">5 tools</span></a>
     </div>
     <div class="cat-area" id="area-queue"><span>Queue</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/queue" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/queue" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#queue"><span class="ci-num">25</span><span class="ci-name">Queues</span><span class="ci-count">19 tools</span></a>
+      <a href="#queue"><span class="ci-num">26</span><span class="ci-name">Queues</span><span class="ci-count">19 tools</span></a>
     </div>
     <div class="cat-area" id="area-routing"><span>Routing</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/routing" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/routing" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#routes"><span class="ci-num">26</span><span class="ci-name">Routes</span><span class="ci-count">14 tools</span></a>
+      <a href="#routes"><span class="ci-num">27</span><span class="ci-name">Routes</span><span class="ci-count">14 tools</span></a>
     </div>
     <div class="cat-area" id="area-system"><span>System</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/system" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/system" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#system"><span class="ci-num">27</span><span class="ci-name">System</span><span class="ci-count">6 tools</span></a>
-      <a href="#scheduler"><span class="ci-num">28</span><span class="ci-name">Scheduler</span><span class="ci-count">2 tools</span></a>
-      <a href="#backup"><span class="ci-num">29</span><span class="ci-name">Backup &amp; Export</span><span class="ci-count">10 tools</span></a>
+      <a href="#system"><span class="ci-num">28</span><span class="ci-name">System</span><span class="ci-count">8 tools</span></a>
+      <a href="#scheduler"><span class="ci-num">29</span><span class="ci-name">Scheduler</span><span class="ci-count">2 tools</span></a>
+      <a href="#backup"><span class="ci-num">30</span><span class="ci-name">Backup &amp; Export</span><span class="ci-count">10 tools</span></a>
+      <a href="#certificates"><span class="ci-num">31</span><span class="ci-name">Certificates</span><span class="ci-count">13 tools</span></a>
+      <a href="#ntp"><span class="ci-num">32</span><span class="ci-name">NTP &amp; Clock</span><span class="ci-count">9 tools</span></a>
     </div>
     <div class="cat-area" id="area-users"><span>Users</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/users" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/users" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#users"><span class="ci-num">30</span><span class="ci-name">Users</span><span class="ci-count">18 tools</span></a>
+      <a href="#users"><span class="ci-num">33</span><span class="ci-name">Users</span><span class="ci-count">18 tools</span></a>
     </div>
     <div class="cat-area" id="area-vpn"><span>VPN</span><span class="cat-area-links"><a href="https://github.com/wiresage/mikrotik-mcp/tree/master/docs/reference/vpn" target="_blank" rel="noopener">docs</a> · <a href="https://github.com/wiresage/mikrotik-mcp/tree/master/src/mcp_mikrotik/scope/vpn" target="_blank" rel="noopener">source</a></span></div>
     <div class="cat-index">
-      <a href="#ipsec"><span class="ci-num">31</span><span class="ci-name">IPsec</span><span class="ci-count">6 tools</span></a>
+      <a href="#ipsec"><span class="ci-num">34</span><span class="ci-name">IPsec</span><span class="ci-count">6 tools</span></a>
+      <a href="#ppp"><span class="ci-num">35</span><span class="ci-name">PPP &amp; VPN Tunnels</span><span class="ci-count">16 tools</span></a>
     </div>
     </div>
     <!-- ============ 01 INVENTORY ============ -->
@@ -568,9 +572,10 @@
     <div class="callout tip">
       <span class="icon">BEHAVIOR</span>
       <div>
-        <strong>Connections are per command</strong> — every command opens its own SSH connection and
+        <strong>Connections are per command by default</strong> — every command opens its own SSH connection and
         closes it when done, so parallel client sessions can't disturb each other; the trade-off is
-        one SSH handshake per command. <strong>Safe mode is per device</strong> — each device holds
+        one login per command in the router's log. <a href="./#connection-reuse">Connection reuse</a> keeps connections
+        open instead. <strong>Safe mode is per device</strong> — each device holds
         its own persistent session, so <code>enable_safe_mode(device="office-core")</code> leaves
         every other device untouched. <strong>The inventory is a secret</strong> — it holds fleet
         credentials, so prefer <code>key_filename</code>, restrict file permissions, and remember
@@ -770,6 +775,8 @@
           <div class="row"><span class="pname">comment · disabled</span><span class="pkind">optional</span><span class="pdesc">Description; create disabled</span></div>
           <div class="row"><span class="pname">log · log_prefix</span><span class="pkind">optional</span><span class="pdesc">Enable logging; log prefix string</span></div>
           <div class="row"><span class="pname">place_before</span><span class="pkind">optional</span><span class="pdesc">Insert before this rule ID</span></div>
+          <div class="row"><span class="pname">reject_with</span><span class="pkind">optional</span><span class="pdesc">How a <code>reject</code> answers: <code>icmp-network-unreachable</code>, <code>icmp-host-unreachable</code>, <code>icmp-port-unreachable</code>, <code>icmp-admin-prohibited</code>, <code>tcp-reset</code>, …; refused with any other action</span></div>
+          <div class="row"><span class="pname">jump_target</span><span class="pkind">optional</span><span class="pdesc">Chain to jump to, with <code>action="jump"</code></span></div>
         </div>
         <div class="ex">
 <span class="lbl">Example — allow SSH from LAN</span><span class="fn">create_filter_rule</span>(
@@ -843,6 +850,7 @@
           <div class="row"><span class="pname">limit · tcp_flags</span><span class="pkind">optional</span><span class="pdesc">Rate/burst (<code>10,5:packet</code>); TCP flag expression (<code>syn,!ack</code>)</span></div>
           <div class="row"><span class="pname">comment · disabled · log · log_prefix</span><span class="pkind">optional</span><span class="pdesc">Description; create disabled; enable logging; log prefix</span></div>
           <div class="row"><span class="pname">place_before</span><span class="pkind">optional</span><span class="pdesc">Rule number or ID to insert before</span></div>
+          <div class="row"><span class="pname">reject_with</span><span class="pkind">optional</span><span class="pdesc">How a <code>reject</code> answers: <code>icmp-no-route</code>, <code>icmp-admin-prohibited</code>, <code>icmp-address-unreachable</code>, <code>icmp-port-unreachable</code> or <code>tcp-reset</code>; refused with any other action</span></div>
         </div>
         <div class="ex">
 <span class="lbl">Examples</span><span class="fn">create_ipv6_filter_rule</span>(<span class="key">chain</span>=<span class="str">"input"</span>, <span class="key">action</span>=<span class="str">"accept"</span>, <span class="key">protocol</span>=<span class="str">"icmpv6"</span>)
@@ -926,6 +934,12 @@
           <div class="row"><span class="pname">to_addresses</span><span class="pkind">optional</span><span class="pdesc">Target address for dst-nat</span></div>
           <div class="row"><span class="pname">to_ports</span><span class="pkind">optional</span><span class="pdesc">Target port(s)</span></div>
           <div class="row"><span class="pname">protocol · dst_port · …</span><span class="pkind">optional</span><span class="pdesc">Same predicate set as firewall rules</span></div>
+          <div class="row"><span class="pname">jump_target</span><span class="pkind">optional</span><span class="pdesc">Chain to jump to, with <code>action="jump"</code></span></div>
+          <div class="row"><span class="pname">src_address · dst_address</span><span class="pkind">optional</span><span class="pdesc">Match by address</span></div>
+          <div class="row"><span class="pname">src_port</span><span class="pkind">optional</span><span class="pdesc">Source port</span></div>
+          <div class="row"><span class="pname">in_interface · out_interface</span><span class="pkind">optional</span><span class="pdesc">Match by interface</span></div>
+          <div class="row"><span class="pname">comment · disabled · log · log_prefix</span><span class="pkind">optional</span><span class="pdesc">Description, state and logging</span></div>
+          <div class="row"><span class="pname">place_before</span><span class="pkind">optional</span><span class="pdesc">Insert before this rule</span></div>
         </div>
         <div class="ex">
 <span class="lbl">Example — port-forward HTTP</span><span class="fn">create_nat_rule</span>(
@@ -1198,7 +1212,103 @@
       </div>
     </div>
 
-    <!-- ============ 10 INTERFACES ============ -->
+    <!-- ============ 10 CONNECTION TRACKING ============ -->
+    <div class="section-hd">
+      <div>
+        <span class="area-eyebrow">Area · <a href="#area-firewall">Firewall</a></span>
+        <h2 id="connection-tracking">Connection Tracking — Live Connections</h2>
+        <p class="section-intro">Count, list and end tracked IPv4 connections (<code>/ip firewall connection</code>), and read or change the tracking settings that NAT and connection-state rules depend on.</p>
+      </div>
+      <div class="meta"><b>5</b> tools<br>category 10</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_connection_tracking_count</span>
+      </div>
+      <div class="tool-body">
+        <p>Counts the tracked IPv4 connections that match the filters.</p>
+        <div class="params">
+          <div class="row"><span class="pname">protocol</span><span class="pkind">optional</span><span class="pdesc">Protocol, e.g. <code>tcp</code> or <code>udp</code></span></div>
+          <div class="row"><span class="pname">tcp_state</span><span class="pkind">optional</span><span class="pdesc">TCP state of the tracked connection</span></div>
+          <div class="row"><span class="pname">src_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">dst_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">src_port</span><span class="pkind">optional</span><span class="pdesc">Source port</span></div>
+          <div class="row"><span class="pname">dst_port</span><span class="pkind">optional</span><span class="pdesc">Destination port</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_connection_tracking_count</span>(<span class="key">protocol</span>=<span class="str">"tcp"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_firewall_connections</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists tracked IPv4 connections with addresses, ports, state, and byte counters.</p>
+        <div class="params">
+          <div class="row"><span class="pname">protocol</span><span class="pkind">optional</span><span class="pdesc">Protocol, e.g. <code>tcp</code> or <code>udp</code></span></div>
+          <div class="row"><span class="pname">tcp_state</span><span class="pkind">optional</span><span class="pdesc">TCP state of the tracked connection</span></div>
+          <div class="row"><span class="pname">src_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">dst_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">src_port</span><span class="pkind">optional</span><span class="pdesc">Source port</span></div>
+          <div class="row"><span class="pname">dst_port</span><span class="pkind">optional</span><span class="pdesc">Destination port</span></div>
+          <div class="row"><span class="pname">limit</span><span class="pkind">optional</span><span class="pdesc">Most rows to return (default 50)</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_firewall_connections</span>(<span class="key">src_address</span>=<span class="str">"192.168.88.0/24"</span>, <span class="key">limit</span>=<span class="num">20</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">remove</span>
+        <span class="tname">remove_firewall_connections</span>
+      </div>
+      <div class="tool-body">
+        <p>Terminates tracked IPv4 connections that match an address or a port.</p>
+        <div class="params">
+          <div class="row"><span class="pname">src_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">dst_address</span><span class="pkind">optional</span><span class="pdesc">One IPv4 address or a subnet like <code>192.168.88.0/24</code></span></div>
+          <div class="row"><span class="pname">src_port</span><span class="pkind">optional</span><span class="pdesc">Source port</span></div>
+          <div class="row"><span class="pname">dst_port</span><span class="pkind">optional</span><span class="pdesc">Destination port</span></div>
+          <div class="row"><span class="pname">protocol</span><span class="pkind">optional</span><span class="pdesc">Protocol, e.g. <code>tcp</code> or <code>udp</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">remove_firewall_connections</span>(<span class="key">dst_address</span>=<span class="str">"203.0.113.9"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_connection_tracking_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Reports the connection tracking settings, timeouts, and table capacity.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_connection_tracking_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_connection_tracking_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Changes connection tracking: on or off, loose TCP tracking, and timeouts.</p>
+        <div class="params">
+          <div class="row"><span class="pname">enabled</span><span class="pkind">optional</span><span class="pdesc"><code>no</code> stops NAT and connection-state firewall rules, which can cut access to the router</span></div>
+          <div class="row"><span class="pname">loose_tcp_tracking</span><span class="pkind">optional</span><span class="pdesc">Accept TCP connections picked up mid-stream</span></div>
+          <div class="row"><span class="pname">tcp_established_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">tcp_syn_sent_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">tcp_close_wait_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">udp_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">udp_stream_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">icmp_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+          <div class="row"><span class="pname">generic_timeout</span><span class="pkind">optional</span><span class="pdesc">RouterOS duration, e.g. <code>30s</code>, <code>10m</code>, <code>1d</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_connection_tracking_settings</span>(<span class="key">tcp_established_timeout</span>=<span class="str">"1d"</span>)</div>
+      </div>
+    </div>
+
+    <!-- ============ 11 INTERFACES ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1208,7 +1318,7 @@
           <code>/interface print</code> in RouterOS. For type-specific create/remove, use the dedicated
           categories (VLAN, WireGuard, Wireless).</p>
       </div>
-      <div class="meta"><b>4</b> tools<br>category 10</div>
+      <div class="meta"><b>6</b> tools<br>category 11</div>
     </div>
 
     <div class="tool">
@@ -1223,6 +1333,7 @@
           <div class="row"><span class="pname">name_filter</span><span class="pkind">optional</span><span class="pdesc">Partial name match — <code>"ether"</code> matches <code>ether1</code>, <code>ether2</code> …</span></div>
           <div class="row"><span class="pname">running_only</span><span class="pkind">optional</span><span class="pdesc">Only currently-running interfaces</span></div>
           <div class="row"><span class="pname">disabled_only</span><span class="pkind">optional</span><span class="pdesc">Only disabled interfaces</span></div>
+          <div class="row"><span class="pname">stats</span><span class="pkind">optional</span><span class="pdesc">Return cumulative byte, packet, drop and error counters instead</span></div>
         </div>
         <div class="ex">
 <span class="lbl">Examples</span><span class="fn">list_interfaces</span>()
@@ -1264,8 +1375,34 @@
         </div>
       </div>
     </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">monitor_interface_traffic</span>
+      </div>
+      <div class="tool-body">
+        <p>Takes a single snapshot of real-time traffic statistics (bps, pps, drops, errors) on an interface.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">monitor_interface_traffic</span>(<span class="key">name</span>=<span class="str">"ether1"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">monitor_ethernet_interface</span>
+      </div>
+      <div class="tool-body">
+        <p>Monitors the physical Ethernet port link status, negotiated speed, duplex mode, and capabilities.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">monitor_ethernet_interface</span>(<span class="key">name</span>=<span class="str">"ether1"</span>)</div>
+      </div>
+    </div>
 
-    <!-- ============ 11 VLAN ============ -->
+    <!-- ============ 12 VLAN ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1273,7 +1410,7 @@
         <p class="section-intro">Create, list, inspect, update, and remove tagged 802.1Q interfaces. Parent
           interfaces can be any physical port or bridge.</p>
       </div>
-      <div class="meta"><b>5</b> tools<br>category 11</div>
+      <div class="meta"><b>5</b> tools<br>category 12</div>
     </div>
 
     <div class="tool">
@@ -1377,11 +1514,11 @@
       </div>
     </div>
 
-    <!-- ============ 12 BRIDGE ============ -->
+    <!-- ============ 13 BRIDGE ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
-        <h2 id="bridge">Bridge — VLAN Table &amp; Port PVID</h2>
+        <h2 id="bridge">Bridge — Bridges, STP, VLAN Table &amp; Ports</h2>
         <p class="section-intro">Manage the bridge VLAN table (which ports carry each VLAN tagged or untagged) and the
           per-port PVID, frame types and ingress filtering of bridge ports. Every write is confirmed on the device
           before success is reported; a refusal (for example <code>not enough permissions (9)</code> from a read-only
@@ -1390,7 +1527,7 @@
           match the stored value exactly: an entry holding <code>20,30</code> is found by <code>"20,30"</code>, not by
           <code>"20"</code>.</p>
       </div>
-      <div class="meta"><b>6</b> tools<br>category 12</div>
+      <div class="meta"><b>8</b> tools<br>category 13</div>
     </div>
 
     <div class="tool">
@@ -1512,8 +1649,45 @@
         </div>
       </div>
     </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_bridges</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists bridge interfaces and their STP/RSTP and VLAN filtering settings.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name_filter</span><span class="pkind">optional</span><span class="pdesc">Filter by name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_bridges</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_bridge</span>
+      </div>
+      <div class="tool-body">
+        <p>Updates STP/RSTP, VLAN filtering and snooping settings on an existing bridge.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">protocol_mode</span><span class="pkind">optional</span><span class="pdesc">Spanning-tree mode of the bridge (<code>none</code>, <code>stp</code>, <code>rstp</code>, <code>mstp</code>)</span></div>
+          <div class="row"><span class="pname">priority</span><span class="pkind">optional</span><span class="pdesc">Bridge priority, e.g. <code>0x1000</code> or <code>4096</code></span></div>
+          <div class="row"><span class="pname">vlan_filtering</span><span class="pkind">optional</span><span class="pdesc">VLAN filtering on or off</span></div>
+          <div class="row"><span class="pname">igmp_snooping</span><span class="pkind">optional</span><span class="pdesc">IGMP snooping on or off</span></div>
+          <div class="row"><span class="pname">dhcp_snooping</span><span class="pkind">optional</span><span class="pdesc">DHCP snooping on or off</span></div>
+          <div class="row"><span class="pname">fast_forward</span><span class="pkind">optional</span><span class="pdesc">Fast forward on or off</span></div>
+          <div class="row"><span class="pname">forward_delay</span><span class="pkind">optional</span><span class="pdesc">STP forward delay</span></div>
+          <div class="row"><span class="pname">max_message_age</span><span class="pkind">optional</span><span class="pdesc">STP maximum message age</span></div>
+          <div class="row"><span class="pname">port_cost_mode</span><span class="pkind">optional</span><span class="pdesc">STP port cost mode (<code>long</code> or <code>short</code>)</span></div>
+          <div class="row"><span class="pname">comment</span><span class="pkind">optional</span><span class="pdesc">Description</span></div>
+          <div class="row"><span class="pname">disabled</span><span class="pkind">optional</span><span class="pdesc">Disabled state</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_bridge</span>(<span class="key">name</span>=<span class="str">"bridge1"</span>, <span class="key">protocol_mode</span>=<span class="str">"rstp"</span>)</div>
+      </div>
+    </div>
 
-    <!-- ============ 13 WIREGUARD ============ -->
+    <!-- ============ 14 WIREGUARD ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1522,7 +1696,7 @@
           and generate ready-to-paste client configs. The interface's public key is returned by
           <code>get_wireguard_interface</code> — hand it to clients. WireGuard requires RouterOS v7+.</p>
       </div>
-      <div class="meta"><b>15</b> tools<br>category 13</div>
+      <div class="meta"><b>15</b> tools<br>category 14</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_wireguard_interface</span></div>
       <div class="tool-body"><p>Stands up a WireGuard interface. If no private key is supplied, one is generated; read the
@@ -1551,6 +1725,7 @@
           <div class="row"><span class="pname">allowed_address</span><span class="pkind req">required</span><span class="pdesc">Allowed IPs for this peer</span></div>
           <div class="row"><span class="pname">endpoint_address · endpoint_port</span><span class="pkind">optional</span><span class="pdesc">Remote endpoint</span></div>
           <div class="row"><span class="pname">preshared_key · persistent_keepalive</span><span class="pkind">optional</span><span class="pdesc">Extra security; keepalive interval</span></div>
+          <div class="row"><span class="pname">comment · disabled</span><span class="pkind">optional</span><span class="pdesc">Description; add it disabled</span></div>
         </div>
         <div class="ex"><span class="lbl">Example</span><span class="fn">add_wireguard_peer</span>(<span class="key">interface</span>=<span class="str">"wg0"</span>, <span class="key">public_key</span>=<span class="str">"&lt;peer-pubkey&gt;"</span>, <span class="key">allowed_address</span>=<span class="str">"10.0.0.2/32"</span>)</div>
       </div>
@@ -1600,7 +1775,7 @@
       </div>
     </div>
 
-    <!-- ============ 14 WIRELESS ============ -->
+    <!-- ============ 15 WIRELESS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1608,7 +1783,7 @@
         <p class="section-intro">Wireless interface management. RouterOS 7 has replaced the old <code>/interface wireless</code> menu with <code>/interface wifi</code>, and the tool names and security model changed with it. The interface tools detect which of the two menus your device has and translate automatically; run <code>check_wireless_support</code> first to see which one applies.</p>
         <p class="section-intro">On RouterOS 7, security is set either inline with <code>set_wireless_passphrase</code> or as a named security profile (<code>/interface wifi security</code>) created with <code>create_wireless_security_profile</code> and assigned with <code>set_wireless_security_profile</code>. The security-profile and access-list tools work on RouterOS 7 only; on the legacy menu they answer with an error and change nothing. One controller configuring several access points has its own category: <a href="#capsman">CAPsMAN</a>.</p>
       </div>
-      <div class="meta"><b>21</b> tools<br>category 14</div>
+      <div class="meta"><b>21</b> tools<br>category 15</div>
     </div>
 
     <div class="tool">
@@ -1765,7 +1940,7 @@
       </div>
     </div>
 
-    <!-- ============ 15 CAPSMAN ============ -->
+    <!-- ============ 16 CAPSMAN ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1773,7 +1948,7 @@
         <p class="section-intro">CAPsMAN lets one router (the controller) configure the Wi-Fi of several MikroTik access points (CAPs). These tools manage the CAPsMAN of the RouterOS 7 Wi-Fi package, <code>/interface wifi</code>, on RouterOS 7.13 and later: the controller (<code>/interface wifi capsman</code>), the configuration profiles (<code>/interface wifi configuration</code>), the provisioning rules (<code>/interface wifi provisioning</code>), the access points that registered (<code>/interface wifi capsman remote-cap</code>), and the access point side (<code>/interface wifi cap</code>).</p>
         <p class="section-intro">The legacy CAPsMAN of the <code>wireless</code> package (<code>/caps-man</code>) and the <code>wifiwave2</code> menu of RouterOS 7.12 and earlier are not supported; on a router without <code>/interface wifi</code> every tool answers with an error and changes nothing. Every change is read back from the router before the tool reports success. These tools never take or print a passphrase: it lives in a security profile (see <a href="#wireless">Wireless</a>).</p>
       </div>
-      <div class="meta"><b>12</b> tools<br>category 15</div>
+      <div class="meta"><b>12</b> tools<br>category 16</div>
     </div>
 
     <div class="callout tip">
@@ -1906,7 +2081,7 @@
       </div>
     </div>
 
-    <!-- ============ 16 POE ============ -->
+    <!-- ============ 17 POE ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-interfaces">Interfaces</a></span>
@@ -1916,7 +2091,7 @@
           without PoE-out ports (e.g. CHR / virtual routers) these tools report that no PoE data is
           available.</p>
       </div>
-      <div class="meta"><b>3</b> tools<br>category 16</div>
+      <div class="meta"><b>3</b> tools<br>category 17</div>
     </div>
 
     <div class="tool">
@@ -1972,7 +2147,7 @@
       </div>
     </div>
 
-    <!-- ============ 17 IP ADDRESS ============ -->
+    <!-- ============ 18 IP ADDRESS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-ip">IP</a></span>
@@ -1980,7 +2155,7 @@
         <p class="section-intro">Assign and remove IPv4 addresses on physical, bridge, or VLAN interfaces.
           For IPv6, see <a href="#ipv6-address">IPv6 Address</a>.</p>
       </div>
-      <div class="meta"><b>4</b> tools<br>category 17</div>
+      <div class="meta"><b>4</b> tools<br>category 18</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">add</span><span class="tname">add_ip_address</span></div>
       <div class="tool-body"><p>Bind an address to an interface.</p>
@@ -2001,7 +2176,7 @@
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">address_id</span><span class="pkind req">required</span><span class="pdesc">RouterOS address record ID</span></div></div></div>
     </div>
 
-    <!-- ============ 18 IPV6 ADDRESS ============ -->
+    <!-- ============ 19 IPV6 ADDRESS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-ip">IP</a></span>
@@ -2012,7 +2187,7 @@
           <a href="#ip-address">IP Address</a> category. These tools cover IPv6 <em>addressing</em>;
           IPv6 routing, firewall, DHCPv6/ND, and pools are separate areas.</p>
       </div>
-      <div class="meta"><b>4</b> tools<br>category 18</div>
+      <div class="meta"><b>4</b> tools<br>category 19</div>
     </div>
 
     <div class="tool">
@@ -2094,7 +2269,7 @@
       </div>
     </div>
 
-    <!-- ============ 19 IP POOL ============ -->
+    <!-- ============ 20 IP POOL ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-ip">IP</a></span>
@@ -2102,7 +2277,7 @@
         <p class="section-intro">Named ranges used by DHCP, hotspot, PPP, and VPN servers.
           Pools can be inspected, updated, and expanded without disruption.</p>
       </div>
-      <div class="meta"><b>7</b> tools<br>category 19</div>
+      <div class="meta"><b>7</b> tools<br>category 20</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_ip_pool</span></div>
       <div class="tool-body"><div class="params">
@@ -2126,17 +2301,17 @@
       <div class="tool-body"><p>Remove a pool. Servers using it will refuse new leases.</p></div>
     </div>
 
-    <!-- ============ 20 NEIGHBORS ============ -->
+    <!-- ============ 21 NEIGHBORS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-ip">IP</a></span>
-        <h2 id="neighbors">Neighbors — ARP &amp; IPv6 ND</h2>
+        <h2 id="neighbors">Neighbors — ARP, IPv6 ND, MNDP, CDP &amp; LLDP</h2>
         <p class="section-intro">Read-only views of the neighbour tables: raw, detailed <strong>IPv4 ARP</strong>
           entries and <strong>IPv6 Neighbor Discovery</strong> entries. Useful for answering "what is on this
           segment, and on which port?" Address and MAC filters use substring matching; interface and status
           filters use exact matching.</p>
       </div>
-      <div class="meta"><b>2</b> tools<br>category 20</div>
+      <div class="meta"><b>6</b> tools<br>category 21</div>
     </div>
 
     <div class="tool">
@@ -2176,15 +2351,71 @@
         </div>
       </div>
     </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_discovered_neighbors</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists neighbor devices discovered via MNDP, CDP and LLDP. The interface name is matched exactly; identity and MAC address match any part of the value (identity is case-sensitive).</p>
+        <div class="params">
+          <div class="row"><span class="pname">interface_filter</span><span class="pkind">optional</span><span class="pdesc">Interface name, matched exactly</span></div>
+          <div class="row"><span class="pname">identity_filter</span><span class="pkind">optional</span><span class="pdesc">Part of the identity (case-sensitive)</span></div>
+          <div class="row"><span class="pname">mac_filter</span><span class="pkind">optional</span><span class="pdesc">Part of the MAC address</span></div>
+          <div class="row"><span class="pname">protocol_filter</span><span class="pkind">optional</span><span class="pdesc">Discovery protocol</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_discovered_neighbors</span>(<span class="key">interface_filter</span>=<span class="str">"ether1"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_discovered_neighbor</span>
+      </div>
+      <div class="tool-body">
+        <p>Retrieves full details for a discovered neighbor identified by MAC address, identity (exact), internal id (<code>*1F</code>) or position in the list.</p>
+        <div class="params">
+          <div class="row"><span class="pname">identifier</span><span class="pkind req">required</span><span class="pdesc">MAC address, identity (exact), internal id (<code>*1F</code>) or position</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_discovered_neighbor</span>(<span class="key">identifier</span>=<span class="str">"AA:BB:CC:DD:EE:FF"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_neighbor_discovery_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Retrieves neighbor discovery protocol configuration including interface list, interval, protocols, mode and LLDP-MED.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_neighbor_discovery_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_neighbor_discovery_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Configures neighbor discovery: the interface list discovery runs on (<code>all</code>, <code>none</code>, <code>static</code>, <code>dynamic</code> or a list name), the protocols (comma-separated <code>cdp,lldp,mndp</code>; an empty string turns them all off), the mode, the interval (<code>30s</code>, <code>1m</code>) and LLDP-MED. Discovery on interfaces that face the internet is how a router announces itself to it.</p>
+        <div class="params">
+          <div class="row"><span class="pname">discover_interface_list</span><span class="pkind">optional</span><span class="pdesc"><code>all</code>, <code>none</code>, <code>static</code>, <code>dynamic</code> or an interface list name</span></div>
+          <div class="row"><span class="pname">protocol</span><span class="pkind">optional</span><span class="pdesc">Comma-separated <code>cdp,lldp,mndp</code>; an empty string turns them all off</span></div>
+          <div class="row"><span class="pname">mode</span><span class="pkind">optional</span><span class="pdesc">Discovery mode</span></div>
+          <div class="row"><span class="pname">discover_interval</span><span class="pkind">optional</span><span class="pdesc">e.g. <code>30s</code>, <code>1m</code></span></div>
+          <div class="row"><span class="pname">lldp_med</span><span class="pkind">optional</span><span class="pdesc">LLDP-MED on or off</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_neighbor_discovery_settings</span>(<span class="key">discover_interface_list</span>=<span class="str">"LAN"</span>)</div>
+      </div>
+    </div>
 
-    <!-- ============ 21 IP SERVICES ============ -->
+    <!-- ============ 22 IP SERVICES ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-ip">IP</a></span>
         <h2 id="ip-services">IP Services — Management Exposure</h2>
         <p class="section-intro">A read-only view over <code>/ip service</code>: which management services answer, on which port, and from where. This is the device&#39;s remote-management attack surface in one table.</p>
       </div>
-      <div class="meta"><b>1</b> tool<br>category 21</div>
+      <div class="meta"><b>1</b> tool<br>category 22</div>
     </div>
 
     <div class="tool">
@@ -2205,7 +2436,7 @@
       </div>
     </div>
 
-    <!-- ============ 22 LOGS ============ -->
+    <!-- ============ 23 LOGS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-monitoring">Monitoring</a></span>
@@ -2213,7 +2444,7 @@
         <p class="section-intro">Stream and analyze RouterOS logs by topic, severity, or free-text search.
           Pull system events and security logs, aggregate statistics, watch for new entries, and export to a <code>.txt</code> file on the router.</p>
       </div>
-      <div class="meta"><b>10</b> tools<br>category 22</div>
+      <div class="meta"><b>10</b> tools<br>category 23</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb read">read</span><span class="tname">get_logs · get_logs_by_severity · get_logs_by_topic · search_logs · get_system_events · get_security_logs · get_log_statistics</span></div>
       <div class="tool-body"><p>Seven lenses on the log buffer — by topic, by severity
@@ -2233,7 +2464,7 @@
       <div class="tool-body"><p>Clears the in-memory log buffer. Doesn't affect file-backed logs.</p></div>
     </div>
 
-    <!-- ============ 23 NETWATCH ============ -->
+    <!-- ============ 24 NETWATCH ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-monitoring">Monitoring</a></span>
@@ -2241,7 +2472,7 @@
         <p class="section-intro">A read-only view over <code>/tool netwatch</code>. A configuration export shows which probes exist; it cannot show whether a monitored host is up right now, so this tool returns both the configuration and the live state.</p>
         <p class="section-intro">The three scripts of a probe are withheld by default. A probe fires commands on every transition, and those commands are a common place to find a credential in clear text, such as a bot token inside a webhook URL or an SMTP <code>password=</code> on an alert mail. Set <code>include_source=true</code> only when you intend to read them; the output is redacted either way, but redaction is pattern-based and is not a guarantee. A probe with no <code>src-address</code> follows whichever WAN is active, so it keeps reporting across a failover; one pinned to a source address reports that path only.</p>
       </div>
-      <div class="meta"><b>1</b> tool<br>category 23</div>
+      <div class="meta"><b>1</b> tool<br>category 24</div>
     </div>
 
     <div class="tool">
@@ -2264,7 +2495,7 @@
       </div>
     </div>
 
-    <!-- ============ 24 DIAGNOSTICS ============ -->
+    <!-- ============ 25 DIAGNOSTICS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-monitoring">Monitoring</a></span>
@@ -2272,7 +2503,7 @@
         <p class="section-intro">Bounded diagnostic commands run on the router: ping, traceroute, torch, a quick packet capture and a CPU profile. None of them changes the configuration, so all are annotated <code>READ</code> and stay available with <code>--read-only</code>. The four that reach outside the router or observe live traffic are also marked open-world.</p>
         <p class="section-intro">They need RouterOS user policies beyond <code>read</code>. A group for an assistant that may diagnose but not change anything: <code>/user group add name=mcp policy=ssh,read,api,test,sniff</code>. Without the policy the router answers <code>not enough permissions</code>, which the tool returns as a failure.</p>
       </div>
-      <div class="meta"><b>5</b> tools<br>category 24</div>
+      <div class="meta"><b>5</b> tools<br>category 25</div>
     </div>
 
     <table class="table">
@@ -2332,6 +2563,7 @@
           <div class="row"><span class="pname">size · timeout</span><span class="pkind">optional</span><span class="pdesc">Probe size; per-probe timeout, e.g. <code>500ms</code></span></div>
           <div class="row"><span class="pname">src_address · interface · routing_table</span><span class="pkind">optional</span><span class="pdesc">Source address, interface and routing table</span></div>
           <div class="row"><span class="pname">use_dns</span><span class="pkind">optional</span><span class="pdesc">Resolve hop names (default off)</span></div>
+          <div class="row"><span class="pname">port</span><span class="pkind">optional</span><span class="pdesc">Destination port for UDP probes</span></div>
         </div>
         <div class="ex">
 <span class="lbl">Example</span><span class="fn">traceroute</span>(<span class="key">address</span>=<span class="str">"8.8.8.8"</span>, <span class="key">max_hops</span>=<span class="num">12</span>)
@@ -2397,7 +2629,7 @@
       </div>
     </div>
 
-    <!-- ============ 25 QUEUES ============ -->
+    <!-- ============ 26 QUEUES ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-queue">Queue</a></span>
@@ -2405,7 +2637,7 @@
         <p class="section-intro">Simple queues for per-target rate limits, queue trees for hierarchical
           policies, and queue types for the underlying discipline (CAKE, fq-codel, SFQ, RED, PCQ, …).</p>
       </div>
-      <div class="meta"><b>19</b> tools<br>category 25</div>
+      <div class="meta"><b>19</b> tools<br>category 26</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">simple queue</span><span class="tname">create_simple_queue · list_simple_queues · get_simple_queue · update_simple_queue · remove_simple_queue · enable_simple_queue · disable_simple_queue</span></div>
       <div class="tool-body"><p>Per-target rate limits — the simplest way to throttle a host or subnet. <code>max_limit</code> takes
@@ -2427,7 +2659,7 @@
         can't be modified or removed. <code>update_queue_type</code> changes the CAKE and PCQ parameters; <code>kind</code> and the <code>pfifo</code>, <code>bfifo</code>, <code>sfq</code>, <code>fq_codel</code> and <code>red</code> parameters cannot be changed there, so create a new queue type with <code>create_queue_type</code>.</p>
       </div>
     </div>
-    <!-- ============ 26 ROUTES ============ -->
+    <!-- ============ 27 ROUTES ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-routing">Routing</a></span>
@@ -2435,7 +2667,7 @@
         <p class="section-intro">Add static, default, and blackhole routes. Inspect active routes,
           check the path to a destination, dump routing tables, and read the route cache and statistics.</p>
       </div>
-      <div class="meta"><b>14</b> tools<br>category 26</div>
+      <div class="meta"><b>14</b> tools<br>category 27</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_route · add_default_route · add_blackhole_route</span></div>
       <div class="tool-body"><p>Three flavors of route creation. <code>add_route</code> takes <code>dst_address</code> +
@@ -2460,14 +2692,14 @@
       <div class="tool-body"><div class="params"><div class="row"><span class="pname">route_id</span><span class="pkind req">required</span><span class="pdesc">RouterOS route ID</span></div></div></div>
     </div>
 
-    <!-- ============ 27 SYSTEM ============ -->
+    <!-- ============ 28 SYSTEM ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-system">System</a></span>
         <h2 id="system">System — Resource, Health, Clock, Packages</h2>
         <p class="section-intro">Read-only views over <code>/system</code>: what the board is, how it is doing and which RouterOS it runs. They answer the questions an export header only hints at (model, serial, version) and the ones it cannot carry at all: uptime, CPU and memory load, board voltage and temperature, and whether a newer release is available.</p>
       </div>
-      <div class="meta"><b>6</b> tools<br>category 27</div>
+      <div class="meta"><b>8</b> tools<br>category 28</div>
     </div>
 
     <div class="tool">
@@ -2547,15 +2779,35 @@
         </div>
       </div>
     </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">check</span>
+        <span class="tname">check_system_package_update</span>
+      </div>
+      <div class="tool-body">
+        <p>Contacts MikroTik's update server to check for newer RouterOS packages.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">check_system_package_update</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">download</span>
+        <span class="tname">download_system_package_update</span>
+      </div>
+      <div class="tool-body">
+        <p>Downloads available RouterOS update packages to flash without rebooting.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">download_system_package_update</span>()</div>
+      </div>
+    </div>
 
-    <!-- ============ 28 SCHEDULER ============ -->
+    <!-- ============ 29 SCHEDULER ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-system">System</a></span>
         <h2 id="scheduler">Scheduler — Tasks and Scripts</h2>
         <p class="section-intro">Read-only views over <code>/system scheduler</code> and <code>/system script</code>. Script bodies and the <code>on-event</code> commands of a scheduler are withheld by default: a stored RouterOS script is a common place to find a credential in clear text, such as an FTP password for a backup job or an SMTP login for an alert. Pass <code>include_source=true</code> when you need the code; the output is then passed through the server&#39;s redaction, which only recognises labelled secrets and is not a guarantee.</p>
       </div>
-      <div class="meta"><b>2</b> tools<br>category 28</div>
+      <div class="meta"><b>2</b> tools<br>category 29</div>
     </div>
 
     <div class="tool">
@@ -2594,7 +2846,7 @@
       </div>
     </div>
 
-    <!-- ============ 29 BACKUP ============ -->
+    <!-- ============ 30 BACKUP ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-system">System</a></span>
@@ -2602,7 +2854,7 @@
         <p class="section-intro">Binary backups, RouterOS <code>.rsc</code> exports, section dumps,
           file transfer, restore, and import.</p>
       </div>
-      <div class="meta"><b>10</b> tools<br>category 29</div>
+      <div class="meta"><b>10</b> tools<br>category 30</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">create_backup · create_export · export_section</span></div>
       <div class="tool-body"><p>Three formats: a binary <code>.backup</code> (full snapshot), a <code>.rsc</code> export (declarative,
@@ -2628,7 +2880,331 @@
       <div class="tool-body"><p>Removes any file from the device's filesystem.</p></div>
     </div>
 
-    <!-- ============ 30 USERS ============ -->
+    <!-- ============ 31 CERTIFICATES ============ -->
+    <div class="section-hd">
+      <div>
+        <span class="area-eyebrow">Area · <a href="#area-system">System</a></span>
+        <h2 id="certificates">Certificates — TLS, ACME and CRL</h2>
+        <p class="section-intro">Manage the certificates a router holds (<code>/certificate</code>), its revocation lists and the global certificate settings. Names are matched exactly and may contain spaces.</p>
+        <p class="section-intro">A certificate is made in two steps: <code>create_certificate</code> makes a template and <code>sign_certificate</code> turns it into a certificate. <code>request_acme_certificate</code> (Let's Encrypt) and <code>import_certificate</code> bring one in from outside.</p>
+      </div>
+      <div class="meta"><b>13</b> tools<br>category 31</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_certificates</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists certificates with their flags, names, validity and fingerprints.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name_filter</span><span class="pkind">optional</span><span class="pdesc">RouterOS regular expression matched against the name</span></div>
+          <div class="row"><span class="pname">expired_only</span><span class="pkind">optional</span><span class="pdesc">Only expired certificates</span></div>
+          <div class="row"><span class="pname">trusted_only</span><span class="pkind">optional</span><span class="pdesc">Only trusted certificates</span></div>
+          <div class="row"><span class="pname">ca_only</span><span class="pkind">optional</span><span class="pdesc">Only CA certificates</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_certificates</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Shows one certificate: flags, subject, key usage, validity and fingerprint.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">check_certificate_expiry</span>
+      </div>
+      <div class="tool-body">
+        <p>Reports certificates that are expired, expire within <code>days</code> days, or fail ACME renewal.</p>
+        <div class="params">
+          <div class="row"><span class="pname">days</span><span class="pkind">optional</span><span class="pdesc">Expiry window in days (default 30)</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">check_certificate_expiry</span>(<span class="key">days</span>=<span class="num">14</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">create</span>
+        <span class="tname">create_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Creates a certificate template, which sign_certificate then turns into a certificate.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">common_name</span><span class="pkind req">required</span><span class="pdesc">Certificate common name</span></div>
+          <div class="row"><span class="pname">key_size</span><span class="pkind">optional</span><span class="pdesc">Key size (default 2048)</span></div>
+          <div class="row"><span class="pname">days_valid</span><span class="pkind">optional</span><span class="pdesc">Validity in days (default 365)</span></div>
+          <div class="row"><span class="pname">key_usage</span><span class="pkind">optional</span><span class="pdesc">Comma-separated list, e.g. <code>tls-server</code>, or <code>key-cert-sign,crl-sign</code> for a CA</span></div>
+          <div class="row"><span class="pname">subject_alt_name</span><span class="pkind">optional</span><span class="pdesc">e.g. <code>DNS:router.lan,IP:192.168.88.1</code></span></div>
+          <div class="row"><span class="pname">trusted</span><span class="pkind">optional</span><span class="pdesc">Whether the router trusts it</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">create_certificate</span>(<span class="key">name</span>=<span class="str">"lan-ca"</span>, <span class="key">common_name</span>=<span class="str">"lan-ca"</span>, <span class="key">key_usage</span>=<span class="str">"key-cert-sign,crl-sign"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">sign</span>
+        <span class="tname">sign_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Signs a certificate template, self-signed or with the CA certificate named in <code>ca</code>.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">ca</span><span class="pkind">optional</span><span class="pdesc">CA certificate to sign with; self-signed when omitted</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">sign_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>, <span class="key">ca</span>=<span class="str">"lan-ca"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">request</span>
+        <span class="tname">request_acme_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Requests a certificate from Let's Encrypt (or <code>directory_url</code>) for names that point at this router.</p>
+        <div class="params">
+          <div class="row"><span class="pname">domain_names</span><span class="pkind req">required</span><span class="pdesc">Names that point at this router</span></div>
+          <div class="row"><span class="pname">name</span><span class="pkind">optional</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">directory_url</span><span class="pkind">optional</span><span class="pdesc">ACME server other than Let's Encrypt</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">request_acme_certificate</span>(<span class="key">domain_names</span>=[<span class="str">"vpn.example.com"</span>])</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">import</span>
+        <span class="tname">import_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Imports a certificate or private key from a file on the router.</p>
+        <div class="params">
+          <div class="row"><span class="pname">file_name</span><span class="pkind req">required</span><span class="pdesc">File on the router</span></div>
+          <div class="row"><span class="pname">passphrase</span><span class="pkind">optional</span><span class="pdesc">Passphrase of the file</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">import_certificate</span>(<span class="key">file_name</span>=<span class="str">"server.p12"</span>, <span class="key">passphrase</span>=<span class="str">"..."</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">export</span>
+        <span class="tname">export_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Exports a certificate to files on the router.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">file_name</span><span class="pkind req">required</span><span class="pdesc">Base name of the files to write</span></div>
+          <div class="row"><span class="pname">export_passphrase</span><span class="pkind">optional</span><span class="pdesc">At least 8 characters; the private key is only exported with it</span></div>
+          <div class="row"><span class="pname">type</span><span class="pkind">optional</span><span class="pdesc"><code>pem</code> (default) or <code>pkcs12</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">export_certificate</span>(<span class="key">name</span>=<span class="str">"lan-ca"</span>, <span class="key">file_name</span>=<span class="str">"lan-ca"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Renames a certificate or changes whether the router trusts it.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">trusted</span><span class="pkind">optional</span><span class="pdesc">Whether the router trusts it</span></div>
+          <div class="row"><span class="pname">new_name</span><span class="pkind">optional</span><span class="pdesc">New name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>, <span class="key">trusted</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">remove</span>
+        <span class="tname">remove_certificate</span>
+      </div>
+      <div class="tool-body">
+        <p>Removes a certificate together with its private key.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">remove_issued</span><span class="pkind">optional</span><span class="pdesc">Required to remove a CA: RouterOS also deletes every certificate it issued, with the private keys</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">remove_certificate</span>(<span class="key">name</span>=<span class="str">"web"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_crl</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists certificate revocation lists and when they were last updated.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_crl</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_certificate_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Shows the global certificate settings: CRL use and the built-in trust store.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_certificate_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_certificate_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Changes how revocation lists are used and which services trust the built-in certificate authorities.</p>
+        <div class="params">
+          <div class="row"><span class="pname">crl_download</span><span class="pkind">optional</span><span class="pdesc">Download revocation lists</span></div>
+          <div class="row"><span class="pname">crl_use</span><span class="pkind">optional</span><span class="pdesc">Check certificates against revocation lists</span></div>
+          <div class="row"><span class="pname">crl_store</span><span class="pkind">optional</span><span class="pdesc">Where revocation lists are stored</span></div>
+          <div class="row"><span class="pname">builtin_trust_store</span><span class="pkind">optional</span><span class="pdesc"><code>default</code>, <code>all</code> or a list of services such as <code>fetch,dns</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_certificate_settings</span>(<span class="key">crl_use</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+
+    <!-- ============ 32 NTP AND CLOCK ============ -->
+    <div class="section-hd">
+      <div>
+        <span class="area-eyebrow">Area · <a href="#area-system">System</a></span>
+        <h2 id="ntp">NTP &amp; Clock — Time Synchronization</h2>
+        <p class="section-intro">The NTP client that keeps the router on time, the NTP server it can run for the LAN, and its time zone.</p>
+      </div>
+      <div class="meta"><b>9</b> tools<br>category 32</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">check_clock_sync</span>
+      </div>
+      <div class="tool-body">
+        <p>Performs a healthcheck on router clock synchronization and reports current time, timezone, and offset.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">check_clock_sync</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_ntp_status</span>
+      </div>
+      <div class="tool-body">
+        <p>Retrieves current NTP client synchronization status, active peer, offset, and frequency drift.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_status</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_ntp_client_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Retrieves NTP client configuration and configured upstream NTP servers.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_client_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_ntp_client</span>
+      </div>
+      <div class="tool-body">
+        <p>Configures NTP client operation mode, administrative state, and VRF binding.</p>
+        <div class="params">
+          <div class="row"><span class="pname">enabled</span><span class="pkind">optional</span><span class="pdesc">Turn it on or off</span></div>
+          <div class="row"><span class="pname">mode</span><span class="pkind">optional</span><span class="pdesc">NTP client mode</span></div>
+          <div class="row"><span class="pname">vrf</span><span class="pkind">optional</span><span class="pdesc">VRF the NTP client uses</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_ntp_client</span>(<span class="key">enabled</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">add</span>
+        <span class="tname">add_ntp_server</span>
+      </div>
+      <div class="tool-body">
+        <p>Adds an upstream NTP server address with optional polling intervals and iburst acceleration.</p>
+        <div class="params">
+          <div class="row"><span class="pname">address</span><span class="pkind req">required</span><span class="pdesc">Host name or IP address of the server</span></div>
+          <div class="row"><span class="pname">iburst</span><span class="pkind">optional</span><span class="pdesc">Faster first synchronization (default true)</span></div>
+          <div class="row"><span class="pname">min_poll</span><span class="pkind">optional</span><span class="pdesc">Minimum polling interval</span></div>
+          <div class="row"><span class="pname">max_poll</span><span class="pkind">optional</span><span class="pdesc">Maximum polling interval</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">add_ntp_server</span>(<span class="key">address</span>=<span class="str">"pool.ntp.org"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">remove</span>
+        <span class="tname">remove_ntp_server</span>
+      </div>
+      <div class="tool-body">
+        <p>Removes an upstream NTP server by its hostname or IP address.</p>
+        <div class="params">
+          <div class="row"><span class="pname">address</span><span class="pkind req">required</span><span class="pdesc">Host name or IP address of the server</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">remove_ntp_server</span>(<span class="key">address</span>=<span class="str">"pool.ntp.org"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_ntp_server_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Retrieves local NTP server settings for serving time to LAN clients.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_ntp_server_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_ntp_server</span>
+      </div>
+      <div class="tool-body">
+        <p>Configures the local NTP server daemon to distribute time across the network.</p>
+        <div class="params">
+          <div class="row"><span class="pname">enabled</span><span class="pkind">optional</span><span class="pdesc">Answers NTP on every interface the firewall lets through, the WAN included</span></div>
+          <div class="row"><span class="pname">broadcast</span><span class="pkind">optional</span><span class="pdesc">Send broadcast time</span></div>
+          <div class="row"><span class="pname">multicast</span><span class="pkind">optional</span><span class="pdesc">Serve multicast</span></div>
+          <div class="row"><span class="pname">manycast</span><span class="pkind">optional</span><span class="pdesc">Serve manycast</span></div>
+          <div class="row"><span class="pname">use_local_clock</span><span class="pkind">optional</span><span class="pdesc">Serve the local clock</span></div>
+          <div class="row"><span class="pname">local_clock_stratum</span><span class="pkind">optional</span><span class="pdesc">Stratum of the local clock</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_ntp_server</span>(<span class="key">enabled</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_system_clock</span>
+      </div>
+      <div class="tool-body">
+        <p>Configures router timezone name and automatic timezone detection.</p>
+        <div class="params">
+          <div class="row"><span class="pname">time_zone_name</span><span class="pkind">optional</span><span class="pdesc">e.g. <code>Europe/Rome</code></span></div>
+          <div class="row"><span class="pname">time_zone_autodetect</span><span class="pkind">optional</span><span class="pdesc">Detect the time zone automatically</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_system_clock</span>(<span class="key">time_zone_name</span>=<span class="str">"Europe/Rome"</span>)</div>
+      </div>
+    </div>
+
+    <!-- ============ 33 USERS ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-users">Users</a></span>
@@ -2636,7 +3212,7 @@
         <p class="section-intro">Local users, groups, policies, active sessions, and SSH key management.
           Used to provision scoped accounts for tooling rather than sharing <code>admin</code>.</p>
       </div>
-      <div class="meta"><b>18</b> tools<br>category 30</div>
+      <div class="meta"><b>18</b> tools<br>category 33</div>
     </div>
     <div class="tool"><div class="tool-head"><span class="verb create">create</span><span class="tname">add_user · add_user_group</span></div>
       <div class="tool-body"><p>Create users and permission groups. Groups take a <code>policy</code> list (e.g. <code>read,write,ssh</code>).</p>
@@ -2661,7 +3237,7 @@
       <div class="tool-body"><p>Remove a user or a group.</p></div>
     </div>
 
-    <!-- ============ 31 IPSEC ============ -->
+    <!-- ============ 34 IPSEC ============ -->
     <div class="section-hd">
       <div>
         <span class="area-eyebrow">Area · <a href="#area-vpn">VPN</a></span>
@@ -2669,7 +3245,7 @@
         <p class="section-intro">Read-only views over the IPsec subsystem (<code>/ip ipsec</code>): which peers, policies, profiles and proposals are configured, and the live state of the tunnels. Output is returned as RouterOS prints it, including the <code>Flags</code> legend.</p>
         <p class="section-intro"><code>/ip ipsec identity</code> is deliberately not exposed: its <code>print detail</code> output carries <code>secret=</code> in clear text, and no read tool should be able to surface a pre-shared key. Peers, policies, profiles and proposals show the same topology without the credential.</p>
       </div>
-      <div class="meta"><b>6</b> tools<br>category 31</div>
+      <div class="meta"><b>6</b> tools<br>category 34</div>
     </div>
 
     <div class="tool">
@@ -2770,6 +3346,264 @@
       </div>
     </div>
 
+    <!-- ============ 35 PPP AND VPN TUNNELS ============ -->
+    <div class="section-hd">
+      <div>
+        <span class="area-eyebrow">Area · <a href="#area-vpn">VPN</a></span>
+        <h2 id="ppp">PPP &amp; VPN Tunnels — SSTP, OpenVPN, L2TP</h2>
+        <p class="section-intro">PPP accounts (<code>/ppp secret</code>), connected sessions and profiles, and the SSTP, OpenVPN and L2TP client interfaces and servers that run on them.</p>
+        <p class="section-intro">Passwords are never shown, every write is read back before success is reported, and a secret is unique by name and service. Enabling a server opens its port.</p>
+      </div>
+      <div class="meta"><b>16</b> tools<br>category 35</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_ppp_active</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists active PPP and VPN sessions with usernames, IPs, uptime and encoding.</p>
+        <div class="params">
+          <div class="row"><span class="pname">service</span><span class="pkind">optional</span><span class="pdesc"><code>any</code>, <code>sstp</code>, <code>ovpn</code>, <code>l2tp</code>, <code>pptp</code> or <code>pppoe</code></span></div>
+          <div class="row"><span class="pname">name</span><span class="pkind">optional</span><span class="pdesc">RouterOS regular expression matched against the user name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_active</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_ppp_active</span>
+      </div>
+      <div class="tool-body">
+        <p>Gets detailed connection status and counters for the active PPP/VPN sessions of a user.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">User name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_ppp_active</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">disconnect</span>
+        <span class="tname">disconnect_ppp_session</span>
+      </div>
+      <div class="tool-body">
+        <p>Terminates every active PPP/VPN session of a user; the client may dial in again by itself.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">User name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">disconnect_ppp_session</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_ppp_secrets</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists configured PPP/VPN user accounts and assigned address configurations, without passwords.</p>
+        <div class="params">
+          <div class="row"><span class="pname">service</span><span class="pkind">optional</span><span class="pdesc"><code>any</code>, <code>sstp</code>, <code>ovpn</code>, <code>l2tp</code>, <code>pptp</code> or <code>pppoe</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_secrets</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_ppp_secret</span>
+      </div>
+      <div class="tool-body">
+        <p>Gets the configuration of the PPP/VPN user accounts with that name (one per service).</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">create</span>
+        <span class="tname">create_ppp_secret</span>
+      </div>
+      <div class="tool-body">
+        <p>Creates a PPP/VPN user account; its password is stored on the router and never shown again.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">password</span><span class="pkind req">required</span><span class="pdesc">Stored on the router, never shown again</span></div>
+          <div class="row"><span class="pname">service</span><span class="pkind">optional</span><span class="pdesc"><code>any</code>, <code>sstp</code>, <code>ovpn</code>, <code>l2tp</code>, <code>pptp</code> or <code>pppoe</code></span></div>
+          <div class="row"><span class="pname">profile</span><span class="pkind">optional</span><span class="pdesc">PPP profile name</span></div>
+          <div class="row"><span class="pname">local_address</span><span class="pkind">optional</span><span class="pdesc">One IP address (no subnet or pool)</span></div>
+          <div class="row"><span class="pname">remote_address</span><span class="pkind">optional</span><span class="pdesc">One IP address (no subnet or pool)</span></div>
+          <div class="row"><span class="pname">comment</span><span class="pkind">optional</span><span class="pdesc">Description</span></div>
+          <div class="row"><span class="pname">disabled</span><span class="pkind">optional</span><span class="pdesc">Disabled state</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">create_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>, <span class="key">password</span>=<span class="str">"..."</span>, <span class="key">service</span>=<span class="str">"sstp"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_ppp_secret</span>
+      </div>
+      <div class="tool-body">
+        <p>Updates an existing PPP/VPN user account's credentials, profile or addresses.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">password</span><span class="pkind">optional</span><span class="pdesc">Stored on the router, never shown again</span></div>
+          <div class="row"><span class="pname">service</span><span class="pkind">optional</span><span class="pdesc">The new service</span></div>
+          <div class="row"><span class="pname">profile</span><span class="pkind">optional</span><span class="pdesc">PPP profile name</span></div>
+          <div class="row"><span class="pname">local_address</span><span class="pkind">optional</span><span class="pdesc">One IP address (no subnet or pool)</span></div>
+          <div class="row"><span class="pname">remote_address</span><span class="pkind">optional</span><span class="pdesc">One IP address (no subnet or pool)</span></div>
+          <div class="row"><span class="pname">comment</span><span class="pkind">optional</span><span class="pdesc">Description</span></div>
+          <div class="row"><span class="pname">disabled</span><span class="pkind">optional</span><span class="pdesc">Disabled state</span></div>
+          <div class="row"><span class="pname">current_service</span><span class="pkind">optional</span><span class="pdesc">Picks the account when several share the name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>, <span class="key">disabled</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">remove</span>
+        <span class="tname">remove_ppp_secret</span>
+      </div>
+      <div class="tool-body">
+        <p>Removes a configured PPP/VPN user account by name (and service, when several accounts share the name).</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">service</span><span class="pkind">optional</span><span class="pdesc"><code>any</code>, <code>sstp</code>, <code>ovpn</code>, <code>l2tp</code>, <code>pptp</code> or <code>pppoe</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">remove_ppp_secret</span>(<span class="key">name</span>=<span class="str">"alice"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_ppp_profiles</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists PPP/VPN profiles specifying encryption, DNS, limits and bridge assignments.</p>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_ppp_profiles</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">list_vpn_clients</span>
+      </div>
+      <div class="tool-body">
+        <p>Lists configured outgoing VPN client tunnel interfaces of the specified protocol.</p>
+        <div class="params">
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">list_vpn_clients</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">monitor_vpn_client</span>
+      </div>
+      <div class="tool-body">
+        <p>Takes a real-time status snapshot of an outgoing VPN client connection.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">monitor_vpn_client</span>(<span class="key">name</span>=<span class="str">"sstp-out1"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb create">create</span>
+        <span class="tname">create_vpn_client</span>
+      </div>
+      <div class="tool-body">
+        <p>Creates an outgoing VPN client tunnel interface for SSTP, OpenVPN or L2TP; it dials as soon as it is enabled.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">connect_to</span><span class="pkind req">required</span><span class="pdesc">Server address or host name</span></div>
+          <div class="row"><span class="pname">user</span><span class="pkind req">required</span><span class="pdesc">User name</span></div>
+          <div class="row"><span class="pname">password</span><span class="pkind req">required</span><span class="pdesc">Stored on the router, never shown again</span></div>
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+          <div class="row"><span class="pname">port</span><span class="pkind">optional</span><span class="pdesc">SSTP and OpenVPN only</span></div>
+          <div class="row"><span class="pname">profile</span><span class="pkind">optional</span><span class="pdesc">PPP profile name</span></div>
+          <div class="row"><span class="pname">comment</span><span class="pkind">optional</span><span class="pdesc">Description</span></div>
+          <div class="row"><span class="pname">disabled</span><span class="pkind">optional</span><span class="pdesc">Disabled state</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">create_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>, <span class="key">connect_to</span>=<span class="str">"vpn.example.com"</span>, <span class="key">user</span>=<span class="str">"branch"</span>, <span class="key">password</span>=<span class="str">"..."</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_vpn_client</span>
+      </div>
+      <div class="tool-body">
+        <p>Updates an existing outgoing VPN client tunnel interface settings.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+          <div class="row"><span class="pname">connect_to</span><span class="pkind">optional</span><span class="pdesc">Server address or host name</span></div>
+          <div class="row"><span class="pname">user</span><span class="pkind">optional</span><span class="pdesc">User name</span></div>
+          <div class="row"><span class="pname">password</span><span class="pkind">optional</span><span class="pdesc">Stored on the router, never shown again</span></div>
+          <div class="row"><span class="pname">port</span><span class="pkind">optional</span><span class="pdesc">SSTP and OpenVPN only</span></div>
+          <div class="row"><span class="pname">profile</span><span class="pkind">optional</span><span class="pdesc">PPP profile name</span></div>
+          <div class="row"><span class="pname">comment</span><span class="pkind">optional</span><span class="pdesc">Description</span></div>
+          <div class="row"><span class="pname">disabled</span><span class="pkind">optional</span><span class="pdesc">Disabled state</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>, <span class="key">disabled</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb delete">remove</span>
+        <span class="tname">remove_vpn_client</span>
+      </div>
+      <div class="tool-body">
+        <p>Removes an outgoing VPN client tunnel interface by name.</p>
+        <div class="params">
+          <div class="row"><span class="pname">name</span><span class="pkind req">required</span><span class="pdesc">Exact name</span></div>
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">remove_vpn_client</span>(<span class="key">name</span>=<span class="str">"to-hq"</span>)</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb read">read</span>
+        <span class="tname">get_vpn_server_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Inspects the VPN server listening configuration, ciphers and status; OpenVPN has one entry per named server.</p>
+        <div class="params">
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+          <div class="row"><span class="pname">name</span><span class="pkind">optional</span><span class="pdesc">OpenVPN server name</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">get_vpn_server_settings</span>()</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="tool-head">
+        <span class="verb update">update</span>
+        <span class="tname">update_vpn_server_settings</span>
+      </div>
+      <div class="tool-body">
+        <p>Updates VPN server listening properties, enabled status and default profile; enabling opens its port.</p>
+        <div class="params">
+          <div class="row"><span class="pname">vpn_type</span><span class="pkind">optional</span><span class="pdesc"><code>sstp</code> (default), <code>ovpn</code> or <code>l2tp</code></span></div>
+          <div class="row"><span class="pname">name</span><span class="pkind">optional</span><span class="pdesc">Required for OpenVPN, not for SSTP or L2TP</span></div>
+          <div class="row"><span class="pname">enabled</span><span class="pkind">optional</span><span class="pdesc">Turn it on or off</span></div>
+          <div class="row"><span class="pname">port</span><span class="pkind">optional</span><span class="pdesc">Listening port (not for L2TP)</span></div>
+          <div class="row"><span class="pname">default_profile</span><span class="pkind">optional</span><span class="pdesc">PPP profile for new sessions</span></div>
+          <div class="row"><span class="pname">certificate</span><span class="pkind">optional</span><span class="pdesc">Server certificate (not for L2TP)</span></div>
+        </div>
+        <div class="ex"><span class="lbl">Example</span><span class="fn">update_vpn_server_settings</span>(<span class="key">vpn_type</span>=<span class="str">"sstp"</span>, <span class="key">enabled</span>=<span class="num">true</span>)</div>
+      </div>
+    </div>
+
     <div class="callout tip">
       <span class="icon">REMEMBER</span>
       <div>
@@ -2805,35 +3639,39 @@
       <li><a href="#nat">07 — NAT</a></li>
       <li><a href="#firewall-raw">08 — Firewall Raw</a></li>
       <li><a href="#address-list">09 — Address Lists</a></li>
+      <li><a href="#connection-tracking">10 — Connection Tracking</a></li>
       <li class="toc-area">Interfaces</li>
-      <li><a href="#interfaces">10 — Interfaces</a></li>
-      <li><a href="#vlan">11 — VLAN</a></li>
-      <li><a href="#bridge">12 — Bridge</a></li>
-      <li><a href="#wireguard">13 — WireGuard</a></li>
-      <li><a href="#wireless">14 — Wireless</a></li>
-      <li><a href="#capsman">15 — CAPsMAN</a></li>
-      <li><a href="#poe">16 — PoE</a></li>
+      <li><a href="#interfaces">11 — Interfaces</a></li>
+      <li><a href="#vlan">12 — VLAN</a></li>
+      <li><a href="#bridge">13 — Bridge</a></li>
+      <li><a href="#wireguard">14 — WireGuard</a></li>
+      <li><a href="#wireless">15 — Wireless</a></li>
+      <li><a href="#capsman">16 — CAPsMAN</a></li>
+      <li><a href="#poe">17 — PoE</a></li>
       <li class="toc-area">IP</li>
-      <li><a href="#ip-address">17 — IP Address</a></li>
-      <li><a href="#ipv6-address">18 — IPv6 Address</a></li>
-      <li><a href="#ip-pool">19 — IP Pool</a></li>
-      <li><a href="#neighbors">20 — Neighbors</a></li>
-      <li><a href="#ip-services">21 — IP Services</a></li>
+      <li><a href="#ip-address">18 — IP Address</a></li>
+      <li><a href="#ipv6-address">19 — IPv6 Address</a></li>
+      <li><a href="#ip-pool">20 — IP Pool</a></li>
+      <li><a href="#neighbors">21 — Neighbors</a></li>
+      <li><a href="#ip-services">22 — IP Services</a></li>
       <li class="toc-area">Monitoring</li>
-      <li><a href="#logs">22 — Logs</a></li>
-      <li><a href="#netwatch">23 — Netwatch</a></li>
-      <li><a href="#diagnostics">24 — Diagnostics</a></li>
+      <li><a href="#logs">23 — Logs</a></li>
+      <li><a href="#netwatch">24 — Netwatch</a></li>
+      <li><a href="#diagnostics">25 — Diagnostics</a></li>
       <li class="toc-area">Queue</li>
-      <li><a href="#queue">25 — Queues</a></li>
+      <li><a href="#queue">26 — Queues</a></li>
       <li class="toc-area">Routing</li>
-      <li><a href="#routes">26 — Routes</a></li>
+      <li><a href="#routes">27 — Routes</a></li>
       <li class="toc-area">System</li>
-      <li><a href="#system">27 — System</a></li>
-      <li><a href="#scheduler">28 — Scheduler</a></li>
-      <li><a href="#backup">29 — Backup</a></li>
-      <li><a href="#users">30 — Users</a></li>
+      <li><a href="#system">28 — System</a></li>
+      <li><a href="#scheduler">29 — Scheduler</a></li>
+      <li><a href="#backup">30 — Backup</a></li>
+      <li><a href="#certificates">31 — Certificates</a></li>
+      <li><a href="#ntp">32 — NTP &amp; Clock</a></li>
+      <li><a href="#users">33 — Users</a></li>
       <li class="toc-area">VPN</li>
-      <li><a href="#ipsec">31 — IPsec</a></li>
+      <li><a href="#ipsec">34 — IPsec</a></li>
+      <li><a href="#ppp">35 — PPP &amp; VPN Tunnels</a></li>
     </ul>
   </aside>
 </div>
